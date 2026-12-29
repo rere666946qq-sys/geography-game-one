@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冰島地熱探險：間歇泉大作戰</title>
+  <style>
+    :root {
+      --bg-dark: #07131e;
+      --bg-aurora1: rgba(32, 227, 178, 0.2);
+      --bg-aurora2: rgba(56, 189, 248, 0.2);
+      --ice: #e0f2fe;
+      --card: rgba(15, 33, 51, 0.88);
+      --border: rgba(125, 211, 252, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ice);
+      background:
+        radial-gradient(circle at 20% 15%, var(--bg-aurora1), transparent 45%),
+        radial-gradient(circle at 80% 10%, var(--bg-aurora2), transparent 45%),
+        linear-gradient(180deg, #07131e 0%, #0d2235 60%, #1a1b26 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .game-wrapper {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      background: linear-gradient(90deg, #7dd3fc, #5eead4, #fdba74);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #bae6fd;
+      opacity: 0.9;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat {
+      background: rgba(7, 19, 30, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #93c5fd;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    /* 遊戲場地 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    /* 每一個地熱噴口容器 */
+    .hole {
+      position: relative;
+      height: 128px;
+      background: linear-gradient(180deg, rgba(14, 34, 54, 0.35) 0%, rgba(7, 19, 30, 0.85) 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      cursor: pointer;
+      overflow: hidden; /* 讓目標被藏在洞口下方 */
+      transition: transform 0.08s ease;
+    }
+
+    .hole:active {
+      transform: scale(0.96);
+    }
+
+    /* 洞口內部的溫泉發光縫隙 */
+    .vent-back {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #0ea5e9 0%, #082f49 65%, #020617 100%);
+      box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.85), 0 0 16px rgba(56, 189, 248, 0.35);
+      z-index: 1;
+    }
+
+    /* 洞口前緣的岩石蓋子（製造立體感，遮住蹦出來的下半部） */
+    .vent-front {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-top: 3px solid #334155;
+      border-radius: 50% 50% 0 0 / 16px 16px 0 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* 從洞裡蹦出來的目標 */
+    .target {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translate(-50%, 110%) scale(0.6);
+      z-index: 2;
+      font-size: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.2s ease-in, opacity 0.15s ease;
+    }
+
+    .target span.tag {
+      font-size: 0.72rem;
+      font-weight: bold;
+      margin-top: 2px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.82);
+      color: #fff;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* 蹦出來時的 Q 彈動畫 */
+    @keyframes popUp {
+      0% {
+        transform: translate(-50%, 105%) scale(0.5);
+        opacity: 0;
+      }
+      55% {
+        transform: translate(-50%, -22%) scale(1.12);
+        opacity: 1;
+      }
+      78% {
+        transform: translate(-50%, -4%) scale(0.95);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -10%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* 被點擊時的爆開動畫 */
+    @keyframes hitBurst {
+      0% {
+        transform: translate(-50%, -10%) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -60%) scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    .hole.active .target {
+      animation: popUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hole.hit .target {
+      animation: hitBurst 0.18s ease-out forwards;
+    }
+
+    .hole.steam .target {
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.9));
+    }
+
+    .hole.gold .target {
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95));
+    }
+
+    .hole.lava .target {
+      filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.95));
+    }
+
+    /* 岩漿出現時，洞口會發紅光警告 */
+    .hole.lava .vent-back {
+      background: radial-gradient(ellipse at center, #f97316 0%, #991b1b 65%, #020617 100%);
+      box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.85), 0 0 18px rgba(239, 68, 68, 0.65);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #06131f;
+      background: linear-gradient(135deg, #38bdf8, #5eead4);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .fact-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #e0f2fe;
+      min-height: 54px;
+    }
+
+    .fact-box strong {
+      color: #5eead4;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrapper">
+    <header>
+      <h1>🇮🇸 冰島地熱探險：間歇泉大作戰</h1>
+      <p class="subtitle">目標會從地熱噴口突然蹦出來！點擊收集蒸氣，閃開紅光的火山岩漿！</p>
+    </header>
+
+    <div class="hud">
+      <div class="stat">
+        <div class="stat-label">地熱發電分數</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">剩餘時間</div>
+        <div class="stat-value" id="time">30s</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">最高紀錄</div>
+        <div class="stat-value" id="best">0</div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="controls">
+      <button id="startBtn">開始採集地熱</button>
+    </div>
+
+    <div class="legend">
+      <span>♨️ 間歇泉蒸氣 <b>+10</b></span>
+      <span>💎 藍湖結晶蒸氣 <b>+25</b></span>
+      <span>🌋 火山岩漿 <b>-15</b></span>
+    </div>
+
+    <div class="fact-box" id="factBox">
+      <strong>冰島地熱小知識：</strong>點擊「開始採集地熱」，每結束一回合都會解鎖一則冰島地熱冷知識！
+    </div>
+  </div>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+    const bestEl = document.getElementById("best");
+    const startBtn = document.getElementById("startBtn");
+    const factBox = document.getElementById("factBox");
+
+    const TOTAL_HOLES = 9;
+    const GAME_SECONDS = 30;
+
+    const FACTS = [
+      "冰島位於歐亞板塊與北美板塊交界處，地殼較薄，因此地熱資源非常豐富。",
+      "冰島約有 90% 以上的家庭使用地熱來供應暖氣與熱水，連部分人行道底下都有加熱管線融雪！",
+      "著名的「史托克間歇泉（Strokkur）」每隔約 5 到 10 分鐘就會噴發一次，水柱可高達 20 至 30 公尺。",
+      "知名景點「藍湖溫泉（Blue Lagoon）」其實是附近地熱發電廠排出的富含礦物質溫水形成的！",
+      "冰島的電力幾乎 100% 來自再生能源（水力與地熱發電），是全球最環保的國家之一。"
+    ];
+
+    let holes = [];
+    let score = 0;
+    let timeLeft = GAME_SECONDS;
+    let bestScore = Number(localStorage.getItem("iceland_best") || 0);
+    let gameTimer = null;
+    let spawnTimer = null;
+    let isPlaying = false;
+
+    bestEl.textContent = bestScore;
+
+    // 建立 9 個立體地熱噴口
+    for (let i = 0; i < TOTAL_HOLES; i++) {
+      const hole = document.createElement("div");
+      hole.className = "hole";
+      hole.dataset.index = i;
+
+      const ventBack = document.createElement("div");
+      ventBack.className = "vent-back";
+
+      const target = document.createElement("div");
+      target.className = "target";
+
+      const ventFront = document.createElement("div");
+      ventFront.className = "vent-front";
+
+      hole.appendChild(ventBack);
+      hole.appendChild(target);
+      hole.appendChild(ventFront);
+
+      hole.addEventListener("click", () => hitHole(hole));
+      grid.appendChild(hole);
+      holes.push(hole);
+    }
+
+    function clearHole(hole) {
+      hole.classList.remove("active", "hit", "steam", "gold", "lava");
+      hole.dataset.type = "";
+      hole.querySelector(".target").innerHTML = "";
+    }
+
+    function spawnTarget() {
+      if (!isPlaying) return;
+
+      const inactiveHoles = holes.filter(h => !h.classList.contains("active") && !h.classList.contains("hit"));
+      if (inactiveHoles.length === 0) return;
+
+      const hole = inactiveHoles[Math.floor(Math.random() * inactiveHoles.length)];
+      const rand = Math.random();
+      let type = "steam";
+      let emoji = "♨️";
+      let label = "+10";
+
+      if (rand > 0.78) {
+        type = "lava";
+        emoji = "🌋";
+        label = "-15";
+      } else if (rand > 0.62) {
+        type = "gold";
+        emoji = "💎";
+        label = "+25";
+      }
+
+      hole.dataset.type = type;
+      hole.classList.add("active", type);
+      hole.querySelector(".target").innerHTML = `${emoji}<span class="tag">${label}</span>`;
+
+      const stayTime = type === "gold" ? 800 : 1000;
+      setTimeout(() => {
+        if (hole.dataset.type === type && !hole.classList.contains("hit")) {
+          clearHole(hole);
+        }
+      }, stayTime);
+    }
+
+    function hitHole(hole) {
+      if (!isPlaying || !hole.classList.contains("active") || hole.classList.contains("hit")) return;
+
+      const type = hole.dataset.type;
+      if (type === "steam") {
+        score += 10;
+      } else if (type === "gold") {
+        score += 25;
+      } else if (type === "lava") {
+        score = Math.max(0, score - 15);
+      }
+
+      scoreEl.textContent = score;
+      hole.classList.remove("active");
+      hole.classList.add("hit");
+
+      setTimeout(() => {
+        clearHole(hole);
+      }, 180);
+    }
+
+    function startGame() {
+      if (isPlaying) return;
+      isPlaying = true;
+      score = 0;
+      timeLeft = GAME_SECONDS;
+      scoreEl.textContent = score;
+      timeEl.textContent = `${timeLeft}s`;
+      startBtn.disabled = true;
+      startBtn.textContent = "地熱採集中...";
+      holes.forEach(clearHole);
+
+      spawnTarget();
+      spawnTimer = setInterval(spawnTarget, 550);
+
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = `${timeLeft}s`;
+
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function endGame() {
+      isPlaying = false;
+      clearInterval(gameTimer);
+      clearInterval(spawnTimer);
+      holes.forEach(clearHole);
+
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("iceland_best", bestScore);
+        bestEl.textContent = bestScore;
+      }
+
+      const randomFact = FACTS[Math.floor(Math.random() * FACTS.length)];
+      factBox.innerHTML = `<strong>回合結束！你的發電分數是 ${score} 分。</strong><br>🇮🇸 冰島小知識：${randomFact}`;
+
+      startBtn.disabled = false;
+      startBtn.textContent = "再玩一次";
+    }
+
+    startBtn.addEventListener("click", startGame);
+  </script>
+</body>
+</html>
