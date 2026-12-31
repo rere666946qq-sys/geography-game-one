@@ -2,984 +2,1450 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>冰島三部曲：火・冰・光探索之旅</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>冰島三部曲：火・冰・光探索之旅（板塊拼圖升級版）</title>
+  <!--
+    ============================================================
+    【北歐繪本典藏版・images/ 圖片替換清單】
+    上傳至 GitHub Pages 時，請在 index.html 同層建立 images/ 資料夾並放入：
+      1. images/iceland-satellite.JPEG   -> 主畫面：冰島衛星地圖 (16:9)
+      2. images/fagradalsfjall.JPEG      -> 關卡 1：法格拉達爾斯火山背景 (16:9)
+      3. images/hallgrimskirkja.JPEG     -> 關卡 2 拼圖 1：哈爾格林姆大教堂 (4:3)
+      4. images/blue-lagoon.JPEG         -> 關卡 2 拼圖 2：藍湖溫泉 (4:3)
+      5. images/kirkjufell.JPEG          -> 關卡 2 拼圖 3：教堂山與瀑布 (4:3)
+      6. images/skogafoss.JPEG           -> 關卡 2 拼圖 4：斯科加瀑布 (4:3)
+      7. images/vatnajokull.JPEG         -> 關卡 2 拼圖 5：瓦特納冰川 (4:3)
+      8. images/strokkur.JPEG            -> 關卡 2 拼圖 6：史托克間歇泉 (4:3)
+      9. images/iceland-city-final.JPEG  -> 最終結算：雷克雅維克港灣與湖面倒影 (16:9)
+    註：無本機圖檔時會自動無縫降級為內建 SVG 繪本插畫，100% 不破圖！
+    ============================================================
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-dark: #0b1320;
-      --card-bg: #132033;
-      --border: #2a3e59;
-      --gold: #f6c453;
-      --ice: #7dd3fc;
-      --aurora: #34d399;
-      --fire: #fb923c;
-      --danger: #f87171;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg-night: #050f1d;
+      --panel-bg: rgba(9, 25, 44, 0.84);
+      --panel-border: rgba(186, 230, 253, 0.3);
+      --accent-teal: #5eead4;
+      --accent-sky: #7dd3fc;
+      --accent-gold: #fde68a;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-      background: radial-gradient(circle at top, #182c46 0%, var(--bg-dark) 65%);
-      color: var(--text);
+      padding: 0;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 16px;
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(94, 234, 212, 0.14), transparent 46%),
+        radial-gradient(circle at 84% 14%, rgba(253, 230, 138, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(167, 139, 250, 0.12), transparent 48%),
+        linear-gradient(180deg, #040d1a 0%, #0a1f36 52%, #040c18 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
     }
-    .app {
-      width: 100%;
-      max-width: 960px;
-      background: rgba(19, 32, 51, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      position: relative;
-    }
-    header { text-align: center; margin-bottom: 14px; }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(246, 196, 83, 0.5);
-      background: rgba(246, 196, 83, 0.12);
-      color: var(--gold);
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      margin-bottom: 8px;
-    }
-    h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 32px); letter-spacing: 1px; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
-    .banner {
-      margin: 14px 0 18px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(246, 196, 83, 0.12);
-      border: 1px solid rgba(246, 196, 83, 0.35);
-      color: #fde68a;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .screen { display: none; }
-    .screen.active { display: block; }
 
-    /* MODAL OVERLAY */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 10, 20, 0.82);
-      backdrop-filter: blur(6px);
+    .storybook-panel {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--panel-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 26px;
+      box-shadow:
+        0 26px 68px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 0 32px rgba(125, 211, 252, 0.05);
+    }
+
+    .screen {
       display: none;
+      min-height: 100vh;
+      width: 100%;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 999;
-    }
-    .modal-overlay.show { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(160deg, #1a2d47, #0f1b2d);
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 24px 22px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      animation: popIn 0.25s ease;
-    }
-    @keyframes popIn {
-      from { transform: scale(0.9); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .modal-icon { font-size: 46px; margin-bottom: 10px; }
-    .modal-title { font-size: 20px; font-weight: 800; color: var(--gold); margin: 0 0 10px; }
-    .modal-desc { font-size: 14px; color: #e2e8f0; line-height: 1.65; margin: 0 0 20px; }
-
-    /* MAP */
-    .map-wrap {
+      padding: 14px;
       position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0d2137;
+      z-index: 2;
+      animation: fadeSlide 0.35s ease;
     }
-    .map-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .node {
+    .screen.active { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .global-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      background:
+        radial-gradient(ellipse 80% 44% at 24% 14%, rgba(94, 234, 212, 0.25), transparent 62%),
+        radial-gradient(ellipse 72% 38% at 76% 12%, rgba(253, 230, 138, 0.18), transparent 62%);
+    }
+    .global-aurora.active { opacity: 1; }
+
+    /* 地圖節點 */
+    .city-node {
       position: absolute;
       transform: translate(-50%, -50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: none;
       border: none;
-      color: var(--text);
+      color: #fff;
       cursor: pointer;
-      padding: 0;
-      z-index: 2;
+      z-index: 10;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .node:disabled { cursor: not-allowed; opacity: 0.6; }
-    .node-dot {
+    .city-node:hover:not(.locked) { transform: translate(-50%, -50%) scale(1.1); }
+    .city-node.locked { opacity: 0.5; cursor: not-allowed; }
+    .node-circle {
+      position: relative;
       width: 48px;
       height: 48px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      background: rgba(11, 19, 32, 0.9);
-      border: 3px solid var(--muted);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-      transition: transform 0.2s;
+      font-size: 1.4rem;
+      background: rgba(9, 25, 44, 0.92);
+      border: 3px solid rgba(186, 230, 253, 0.72);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
     }
-    .node:not(:disabled):hover .node-dot { transform: scale(1.1); }
-    .node.pulse .node-dot {
-      border-color: var(--gold);
-      animation: pulse 1.8s infinite;
+    .city-node.current .node-circle {
+      border-color: var(--accent-gold);
+      animation: nodePulse 1.5s infinite;
     }
-    .node.done .node-dot {
-      border-color: var(--aurora);
-      background: rgba(16, 185, 129, 0.25);
+    .city-node.completed .node-circle {
+      border-color: var(--accent-teal);
+      background: rgba(13, 148, 136, 0.58);
+      box-shadow: 0 0 24px rgba(94, 234, 212, 0.72);
     }
-    .node-label {
-      background: rgba(11, 19, 32, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
+    .city-node.city-build-node .node-circle {
+      width: 56px;
+      height: 56px;
+      font-size: 1.7rem;
+      border-color: #fde68a;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.96), rgba(15, 118, 110, 0.96));
+      animation: buildPulse 1.3s infinite;
     }
-    .node.city .node-label {
-      background: rgba(246, 196, 83, 0.94);
-      color: #0b1320;
-      border-color: #fff;
+    @keyframes nodePulse {
+      0% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.85), 0 0 20px rgba(253, 230, 138, 0.6); }
+      70% { box-shadow: 0 0 0 16px rgba(253, 230, 138, 0), 0 0 28px rgba(253, 230, 138, 0.7); }
+      100% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0), 0 0 20px rgba(253, 230, 138, 0.5); }
     }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(246, 196, 83, 0.75); }
-      70% { box-shadow: 0 0 0 14px rgba(246, 196, 83, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(246, 196, 83, 0); }
+    @keyframes buildPulse {
+      0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.92), 0 0 26px rgba(253, 230, 138, 0.88); }
+      70% { box-shadow: 0 0 0 22px rgba(94, 234, 212, 0), 0 0 38px rgba(253, 230, 138, 0.95); }
+      100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0), 0 0 26px rgba(253, 230, 138, 0.88); }
     }
-
-    .status-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .stat-box {
-      background: rgba(11, 19, 32, 0.7);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .stat-title { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .stat-val { font-size: 18px; font-weight: 800; color: var(--gold); }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 16px;
-    }
-    .btn {
-      padding: 10px 22px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #1e334d;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn.primary {
-      background: linear-gradient(135deg, #f6c453, #f59e0b);
-      color: #0b1320;
-      border: none;
-    }
-    .btn:hover { filter: brightness(1.08); }
-
-    /* LEVEL 1: VOLCANO & WOODEN ONSEN TUB */
-    .volcano-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #1b1210;
-      touch-action: none;
-      user-select: none;
-    }
-    .volcano-stage.shake { animation: shake 0.25s; }
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-    .volcano-stage img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .falling-item {
+    .node-check {
       position: absolute;
-      transform: translate(-50%, -50%);
-      font-size: 26px;
-      line-height: 1;
-      pointer-events: none;
-      filter: drop-shadow(0 0 8px rgba(0,0,0,0.6));
-    }
-    .wooden-tub {
-      position: absolute;
-      bottom: 12px;
-      width: 126px;
-      height: 52px;
-      transform: translateX(-50%);
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-    .tub-rim {
-      width: 100%;
-      height: 12px;
-      background: linear-gradient(90deg, #92400e, #b45309, #92400e);
-      border: 2px solid #451a03;
-      border-radius: 8px 8px 3px 3px;
-      z-index: 3;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-    }
-    .tub-body {
-      position: relative;
-      width: 92%;
-      height: 38px;
-      background: repeating-linear-gradient(90deg, #78350f 0px, #78350f 14px, #5c280b 15px, #5c280b 16px);
-      border: 2px solid #451a03;
-      border-top: none;
-      border-radius: 0 0 18px 18px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.65);
-    }
-    .tub-water {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: var(--fill, 0%);
-      background: linear-gradient(180deg, rgba(125,211,252,0.92), rgba(14,165,233,0.95));
-      transition: height 0.15s ease;
-    }
-    .tub-hoop {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: #1e293b;
-      opacity: 0.85;
-      z-index: 2;
-    }
-    .tub-hoop.top { top: 8px; }
-    .tub-hoop.bot { bottom: 8px; }
-    .tub-text {
-      position: relative;
-      z-index: 4;
-      font-size: 12px;
-      font-weight: 800;
+      top: -6px;
+      right: -6px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #10b981;
       color: #fff;
-      text-shadow: 0 1px 4px #000;
-    }
-    .l1-hud {
-      display: flex;
-      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: none;
       align-items: center;
-      margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: 700;
+      justify-content: center;
+      border: 2px solid #040d1a;
     }
+    .city-node.completed .node-check { display: flex; }
 
-    /* LEVEL 2: TECTONIC PUZZLE */
-    .puzzle-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .puzzle-grid {
+    /* 關卡 2：2x2 板塊重組拼圖（統一 4:3 比例，精準裁切四象限） */
+    .puzzle-board {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
       width: 100%;
       max-width: 560px;
       aspect-ratio: 4 / 3;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 6px;
-      background: #0b1320;
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 20px;
+      background: rgba(4, 13, 26, 0.82);
+      border: 2px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
     }
-    .tile {
-      border-radius: 8px;
+    .puzzle-tile {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 2.5px solid rgba(186, 230, 253, 0.45);
       background-repeat: no-repeat;
       background-size: 200% 200%;
-      cursor: pointer;
-      border: 2px solid rgba(255, 255, 255, 0.15);
-      transition: transform 0.15s, border-color 0.15s;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .tile.selected {
-      border-color: var(--gold);
-      transform: scale(0.96);
-      box-shadow: 0 0 16px rgba(246, 196, 83, 0.7);
+    .puzzle-tile:hover {
+      border-color: rgba(253, 230, 138, 0.85);
+      transform: scale(1.015);
     }
-    .trivia-box {
-      max-width: 560px;
-      margin: 12px auto 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      font-size: 13px;
-      line-height: 1.5;
-      display: none;
+    .puzzle-tile.selected {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.55), 0 0 22px rgba(253, 224, 71, 0.75);
+      transform: scale(0.97);
+      z-index: 5;
+    }
+    .puzzle-tile.solved-tile {
+      border-color: rgba(94, 234, 212, 0.8);
+      cursor: default;
+    }
+    .puzzle-board.solved-board {
+      gap: 0px;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 32px rgba(94, 234, 212, 0.5);
+    }
+    .puzzle-board.solved-board .puzzle-tile {
+      border-radius: 0;
+      border-width: 0;
     }
 
-    /* LEVEL 3: AURORA CAMERA VIEWFINDER */
-    .aurora-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid #334155;
-      background: radial-gradient(ellipse at 50% 100%, #0f2942 0%, #040914 70%);
+    @media (max-width: 640px) {
+      .node-circle { width: 38px; height: 38px; font-size: 1.1rem; }
+      .node-pill { font-size: 0.6rem !important; padding: 2px 6px !important; }
+      .city-node.city-build-node .node-circle { width: 44px; height: 44px; font-size: 1.35rem; }
     }
-    .stars {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 15% 22%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 32% 14%, #fff, transparent),
-        radial-gradient(1px 1px at 48% 30%, #e2e8f0, transparent),
-        radial-gradient(2px 2px at 66% 18%, #fef08a, transparent),
-        radial-gradient(1.5px 1.5px at 82% 28%, #fff, transparent),
-        radial-gradient(1px 1px at 24% 44%, #cbd5e1, transparent),
-        radial-gradient(1.5px 1.5px at 74% 42%, #fff, transparent),
-        radial-gradient(1px 1px at 90% 12%, #fff, transparent);
-      opacity: 0.9;
-    }
-    .aurora-ribbon {
-      position: absolute;
-      left: -15%;
-      right: -15%;
-      top: 8%;
-      height: 58%;
-      background: linear-gradient(95deg,
-        rgba(52, 211, 153, 0) 0%,
-        rgba(52, 211, 153, 0.85) 28%,
-        rgba(56, 189, 248, 0.78) 52%,
-        rgba(167, 139, 250, 0.65) 75%,
-        rgba(52, 211, 153, 0) 100%);
-      filter: blur(22px);
-      transform: skewY(-6deg);
-      opacity: 0.15;
-      transition: opacity 0.1s linear, transform 0.25s ease;
-    }
-    .aurora-ribbon.r2 {
-      top: 18%;
-      height: 45%;
-      transform: skewY(5deg);
-      background: linear-gradient(85deg,
-        rgba(16, 185, 129, 0) 0%,
-        rgba(110, 231, 183, 0.7) 35%,
-        rgba(45, 212, 191, 0.6) 65%,
-        rgba(16, 185, 129, 0) 100%);
-      filter: blur(30px);
-    }
-    .mountain-sil {
-      position: absolute;
-      left: 0; right: 0; bottom: 0; height: 24%;
-      background: #050a14;
-      clip-path: polygon(0% 100%, 0% 55%, 14% 25%, 26% 62%, 40% 35%, 52% 68%, 68% 20%, 82% 58%, 94% 32%, 100% 50%, 100% 100%);
-      z-index: 2;
-    }
-    .viewfinder {
-      position: absolute;
-      inset: 18px;
-      pointer-events: none;
-      z-index: 3;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 10px;
-    }
-    .vf-corner {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border: 3px solid var(--gold);
-    }
-    .vf-tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
-    .vf-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
-    .vf-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
-    .vf-br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
-    .vf-hud {
-      position: absolute;
-      top: 10px; left: 14px; right: 14px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: #f8fafc;
-      text-shadow: 0 1px 4px #000;
-    }
-    .vf-rec { color: #f87171; }
+
+    /* 快門閃光燈與拍立得 */
     .shutter-flash {
       position: absolute;
       inset: 0;
       background: #fff;
       opacity: 0;
       pointer-events: none;
-      z-index: 10;
-      transition: opacity 0.15s ease;
+      z-index: 15;
     }
-    .meter-wrap {
-      max-width: 520px;
-      margin: 12px auto 6px;
-      background: #0b1320;
-      border-radius: 999px;
-      height: 18px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      position: relative;
+    .shutter-flash.flash { animation: flashAnim 0.34s ease-out forwards; }
+    @keyframes flashAnim {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
     }
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #34d399, #fde047);
-      transition: width 0.08s linear;
+    .polaroid {
+      flex: 0 0 auto;
+      background: #fefcf7;
+      color: #0f172a;
+      padding: 6px 6px 9px;
+      border-radius: 9px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      animation: popIn 0.28s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.82) rotate(-3deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
     }
 
-    /* FINAL CITY */
-    .final-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0b1320;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 13, 26, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    .final-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .final-mask {
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      background: rgba(11, 19, 32, 0.92);
-      border-left: 3px solid var(--gold);
-      transition: width 1.4s ease;
-    }
-    .final-badge {
-      position: absolute;
-      top: 12px; right: 12px;
-      background: rgba(11, 19, 32, 0.85);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-    }
+    .modal-backdrop.active { display: flex; animation: fadeSlide 0.25s ease; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="badge">TECTONIC PUZZLE EDITION</div>
-      <h1>冰島三部曲：火・冰・光探索之旅</h1>
-      <p class="subtitle">依序點擊地圖上的冰島三大城市，完成火・冰・光挑戰，解鎖東部重鎮「埃伊爾斯塔濟」未來之城！</p>
-    </header>
+  <div class="global-aurora" id="globalAurora"></div>
 
-    <div class="banner" id="banner">請點擊閃爍的【關卡 1：雷克雅維克 — 法格拉達爾斯火山】接滿 3 盆溫泉水！</div>
+  <!-- ==================== 視圖 1：主畫面・冰島衛星互動地圖 ==================== -->
+  <section class="screen active" id="screen-map">
+    <div class="storybook-panel w-full max-w-4xl p-4 sm:p-6 flex flex-col gap-4">
+      <div class="text-center">
+        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-300/15 border border-amber-200/35 text-amber-200 text-[11px] font-bold tracking-widest mb-1.5">
+          TECTONIC PUZZLE EDITION
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-sky-200 via-teal-200 to-amber-200 bg-clip-text text-transparent">
+          🇮🇸 冰島三部曲：火・冰・光探索之旅
+        </h1>
+        <p class="text-sky-100/85 text-xs sm:text-sm mt-1">
+          依序點擊衛星地圖上的冰島三大城市，完成火・冰・光挑戰，解鎖東部重鎮「埃伊爾斯塔濟」未來之城！
+        </p>
+      </div>
 
-    <!-- MAP SCREEN -->
-    <section id="screen-map" class="screen active">
-      <div class="map-wrap">
-        <img src="images/iceland-satellite.JPEG" alt="冰島地圖" class="map-img" />
-        <button class="node pulse" id="node-1" style="left:25%; top:72%;" onclick="openLevel(1)">
-          <span class="node-dot">🔥</span>
-          <span class="node-label">1. 雷克雅維克</span>
+      <div id="mapGuideBanner" class="text-center text-xs sm:text-sm font-bold text-amber-100 bg-amber-400/15 border border-amber-200/35 rounded-xl px-4 py-2.5">
+        ✨ 請點擊閃爍的【關卡 1：雷克雅維克 — 法格拉達爾斯火山】接滿 3 盆溫泉水！
+      </div>
+
+      <!-- 16:9 冰島衛星地圖容器 -->
+      <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-sky-200/35 shadow-2xl bg-[#041526]">
+        <canvas id="canvasMap" width="800" height="450" class="w-full h-full block"></canvas>
+        <img
+          src="images/iceland-satellite.JPEG"
+          alt="冰島衛星地圖"
+          class="absolute inset-0 w-full h-full object-cover"
+          onerror="this.style.display='none';"
+        />
+
+        <!-- 關卡 1：雷克雅維克 (25%, 72%) -->
+        <button id="node1" class="city-node current" style="left: 25%; top: 72%;" onclick="startStage1()">
+          <div class="node-circle">🔥<span class="node-check">✓</span></div>
+          <span class="node-pill px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-sky-200/45 text-[11px] font-bold whitespace-nowrap">
+            1. 雷克雅維克
+          </span>
         </button>
-        <button class="node" id="node-2" style="left:57%; top:27%;" onclick="openLevel(2)" disabled>
-          <span class="node-dot">🧩</span>
-          <span class="node-label">2. 亞庫來利</span>
+
+        <!-- 關卡 2：亞庫來利 (57%, 27%) -->
+        <button id="node2" class="city-node locked" style="left: 57%; top: 27%;" onclick="tryStartStage(2)">
+          <div class="node-circle">🧩<span class="node-check">✓</span></div>
+          <span class="node-pill px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-sky-200/45 text-[11px] font-bold whitespace-nowrap">
+            2. 亞庫來利
+          </span>
         </button>
-        <button class="node" id="node-3" style="left:50%; top:88%;" onclick="openLevel(3)" disabled>
-          <span class="node-dot">🌌</span>
-          <span class="node-label">3. 維克鎮</span>
+
+        <!-- 關卡 3：維克鎮 (50%, 88%) -->
+        <button id="node3" class="city-node locked" style="left: 50%; top: 88%;" onclick="tryStartStage(3)">
+          <div class="node-circle">🌌<span class="node-check">✓</span></div>
+          <span class="node-pill px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-sky-200/45 text-[11px] font-bold whitespace-nowrap">
+            3. 維克鎮
+          </span>
         </button>
-        <button class="node city" id="node-4" style="left:82%; top:45%; display:none;" onclick="openFinal()">
-          <span class="node-dot">🏙️</span>
-          <span class="node-label">4. 埃伊爾斯塔濟未來之城</span>
+
+        <!-- 最終新點位 4：東部埃伊爾斯塔濟 (82%, 45%) -->
+        <button id="nodeCity" class="city-node city-build-node hidden" style="left: 82%; top: 45%;" onclick="startCityBuilder()">
+          <div class="node-circle">🏙️</div>
+          <span class="node-pill px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black text-[11px] shadow-lg whitespace-nowrap">
+            4. 埃伊爾斯塔濟・未來之城
+          </span>
         </button>
       </div>
 
-      <div class="status-bar">
-        <div class="stat-box">
-          <div class="stat-title">探索進度</div>
-          <div class="stat-val" id="stat-progress">0 / 3 (0%)</div>
+      <!-- 探索進度、徽章與總分 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-slate-950/60 border border-sky-200/20 rounded-2xl p-3 flex flex-col justify-center gap-2">
+          <div class="flex justify-between text-xs font-bold text-sky-100">
+            <span>探索進度</span>
+            <span id="progressText">0 / 3 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progressFill" class="h-full w-0 bg-gradient-to-r from-sky-300 via-teal-300 to-amber-200 transition-all duration-500"></div>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat-title">累積總能量（滿分 2,200）</div>
-          <div class="stat-val" id="stat-score">0 / 2200</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-title">各關分數</div>
-          <div class="stat-val" style="font-size:14px;" id="stat-detail">火 0 ｜ 冰 0 ｜ 光 0</div>
-        </div>
-      </div>
-    </section>
 
-    <!-- LEVEL 1: VOLCANO -->
-    <section id="screen-l1" class="screen">
-      <div class="l1-hud">
-        <span style="color:var(--ice);">💧 溫泉浴盆：<span id="l1-tub-count">0</span> / 3 盆</span>
-        <span style="color:var(--gold);">目前分數：<span id="l1-score">0</span></span>
-      </div>
-      <div class="volcano-stage" id="volcano-stage">
-        <img src="images/fagradalsfjall.JPEG" alt="法格拉達爾斯火山" />
-        <div class="wooden-tub" id="basin" style="left:50%; --fill:0%;">
-          <div class="tub-rim"></div>
-          <div class="tub-body">
-            <div class="tub-water"></div>
-            <div class="tub-hoop top"></div>
-            <div class="tub-hoop bot"></div>
-            <span class="tub-text" id="tub-text">0%</span>
+        <div class="bg-slate-950/60 border border-sky-200/20 rounded-2xl p-3 flex flex-col justify-between gap-2">
+          <div class="flex justify-between items-center text-xs font-bold">
+            <span class="text-sky-100">已解鎖徽章</span>
+            <span class="text-amber-200">累積總能量：<span id="mapTotalScore">0</span> / 2200</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+            <span id="badge1" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10">🔥 火・溫泉</span>
+            <span id="badge2" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10">🧩 冰・板塊拼圖</span>
+            <span id="badge3" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10">🌌 光・極光</span>
           </div>
         </div>
       </div>
-      <p style="text-align:center; color:var(--muted); font-size:13px; margin:10px 0 0;">
-        左右移動<strong>木質溫泉浴盆</strong>，接住 <strong>💧 溫泉水滴</strong> 並閃避 <strong>🔥 火山岩漿火球</strong>，接滿 3 盆過關！
-      </p>
-      <div class="btn-row">
-        <button class="btn" onclick="goMap()">返回冰島地圖</button>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- LEVEL 2: TECTONIC PUZZLE -->
-    <section id="screen-l2" class="screen">
-      <div class="puzzle-header">
-        <strong id="puzzle-title" style="color:var(--ice);">地標 1 / 6</strong>
-        <span id="puzzle-progress" style="font-size:13px; color:var(--muted);">已拼好：0 座（達標需 3 座）</span>
+  <!-- ==================== 視圖 2：關卡 1（火・法格拉達爾斯火山） ==================== -->
+  <section class="screen" id="screen-stage1">
+    <div class="storybook-panel w-full max-w-4xl p-3 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="goToMap()" class="px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-sky-200/35 text-xs sm:text-sm font-bold hover:bg-slate-700 transition">
+          ← 返回地圖
+        </button>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/45 text-amber-200">進度：<span id="s1Tubs">0</span> / 3 盆</span>
+          <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-300/45 text-sky-200">水位：<span id="s1Water">0%</span></span>
+          <span class="px-3 py-1 rounded-full bg-yellow-500/20 border border-yellow-300/45 text-yellow-200">💎 結晶：<span id="s1Crystals">0</span></span>
+          <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/45 text-teal-200">⚡ 能量：<span id="s1Score">0</span></span>
+          <span id="s1Lives" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/45">❤️❤️❤️</span>
+        </div>
       </div>
-      <div class="puzzle-grid" id="puzzle-grid"></div>
-      <div class="trivia-box" id="trivia-box"></div>
-      <div class="btn-row">
-        <button class="btn" onclick="goMap()">返回冰島地圖</button>
-        <button class="btn primary" id="l2-next-puzzle" style="display:none;" onclick="nextPuzzle()">拼下一座地標</button>
-      </div>
-    </section>
 
-    <!-- LEVEL 3: AURORA -->
-    <section id="screen-l3" class="screen">
-      <div class="aurora-stage">
-        <div class="stars"></div>
-        <div class="aurora-ribbon" id="aurora-r1"></div>
-        <div class="aurora-ribbon r2" id="aurora-r2"></div>
-        <div class="mountain-sil"></div>
-        <div class="viewfinder">
-          <div class="vf-corner vf-tl"></div>
-          <div class="vf-corner vf-tr"></div>
-          <div class="vf-corner vf-bl"></div>
-          <div class="vf-corner vf-br"></div>
-          <div class="vf-hud">
-            <span class="vf-rec">● LIVE VIEW</span>
-            <span>極光強度：<strong id="aurora-pct">0</strong>% ｜ 已拍：<strong id="aurora-count">0</strong> / 3</span>
+      <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-amber-300/40 shadow-2xl bg-[#1a0d12]">
+        <img
+          src="images/fagradalsfjall.JPEG"
+          alt="法格拉達爾斯火山"
+          class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          onerror="this.style.display='none'; document.getElementById('s1SvgFallback').style.display='block';"
+        />
+        <svg id="s1SvgFallback" viewBox="0 0 800 450" class="absolute inset-0 w-full h-full block pointer-events-none" style="display:none;" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="volSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e7c6a5"/><stop offset="55%" stop-color="#f2dcc2"/><stop offset="100%" stop-color="#d7a47b"/>
+            </linearGradient>
+            <radialGradient id="volGlow" cx="42%" cy="48%" r="36%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+              <stop offset="40%" stop-color="#f97316" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#volSky)"/>
+          <circle cx="336" cy="216" r="180" fill="url(#volGlow)"/>
+          <path d="M0,330 L120,255 L215,280 L300,245 L460,252 L605,215 L735,265 L800,242 L800,450 L0,450 Z" fill="#6b5250"/>
+          <path d="M40,450 L195,335 L268,238 L302,226 L336,248 L374,218 L428,235 L498,325 L665,450 Z" fill="#3a2c2b"/>
+          <path d="M336,216 Q315,280 285,335 T215,450" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+          <path d="M336,216 Q350,295 362,360 T390,450" fill="none" stroke="#fb923c" stroke-width="8" stroke-linecap="round"/>
+          <path d="M336,216 Q320,270 302,320" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/35 to-slate-950/65 pointer-events-none"></div>
+        <canvas id="canvasStage1" width="800" height="450" class="relative z-10 w-full h-full block touch-none cursor-none"></canvas>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button id="upgWide" onclick="buyUpgrade('wide')" class="px-3 py-2 rounded-xl bg-slate-900/85 border border-sky-200/30 disabled:opacity-40 disabled:cursor-not-allowed hover:border-amber-300/70 transition text-center">
+          <div class="text-xs sm:text-sm font-bold text-white">[1] 🪵 擴寬浴盆 (+24px)</div>
+          <div class="upg-cost text-[11px] text-amber-300">花費 3 結晶</div>
+        </button>
+        <button id="upgMagnet" onclick="buyUpgrade('magnet')" class="px-3 py-2 rounded-xl bg-slate-900/85 border border-sky-200/30 disabled:opacity-40 disabled:cursor-not-allowed hover:border-teal-300/70 transition text-center">
+          <div class="text-xs sm:text-sm font-bold text-white">[2] 🧲 藍湖磁力 (自動吸取)</div>
+          <div class="upg-cost text-[11px] text-teal-300">花費 4 結晶</div>
+        </button>
+        <button id="upgShield" onclick="buyUpgrade('shield')" class="px-3 py-2 rounded-xl bg-slate-900/85 border border-sky-200/30 disabled:opacity-40 disabled:cursor-not-allowed hover:border-emerald-300/70 transition text-center">
+          <div class="text-xs sm:text-sm font-bold text-white">[3] 🛡️ 修復護盾 (+1 護盾)</div>
+          <div class="upg-cost text-[11px] text-emerald-300">花費 3 結晶</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 視圖 3：關卡 2（冰・冰島板塊重組環島拼圖） ==================== -->
+  <section class="screen" id="screen-stage2">
+    <div class="storybook-panel w-full max-w-4xl p-3 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="goToMap()" class="px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-sky-200/35 text-xs sm:text-sm font-bold hover:bg-slate-700 transition">
+          ← 返回地圖
+        </button>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-300/45 text-sky-200">🧩 亞庫來利・板塊重組拼圖</span>
+          <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/45 text-teal-200">已完成：<span id="s2SolvedCount">0</span> / 6（達標需 3 座）</span>
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/45 text-amber-200">步數：<span id="s2Moves">0</span></span>
+          <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-300/45 text-purple-200">能量：<span id="s2Score">0</span></span>
+        </div>
+      </div>
+
+      <div id="s2FactBanner" class="text-center text-xs sm:text-sm text-sky-100 bg-sky-500/15 border border-sky-200/30 rounded-xl px-4 py-2.5 min-h-[46px] flex items-center justify-center">
+        🌍 歐亞與北美板塊拉開了冰島風景！點擊任意<strong>兩塊板塊交換位置</strong>，將地標拼回原貌！
+      </div>
+
+      <!-- 當前地標標題與 2x2 拼圖區 -->
+      <div class="flex flex-col items-center gap-2.5">
+        <div class="flex items-center gap-2 text-sm sm:text-base font-black text-amber-200">
+          <span id="s2LandmarkIndex" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-xs">地標 1 / 6</span>
+          <span id="s2LandmarkTitle">哈爾格林姆大教堂 (Hallgrímskirkja)</span>
+        </div>
+
+        <div id="puzzleBoard" class="puzzle-board"></div>
+
+        <div class="flex flex-wrap justify-center gap-2.5 mt-1">
+          <button onclick="shuffleCurrentPuzzle()" class="px-4 py-1.5 rounded-full bg-slate-800 border border-sky-200/35 text-xs sm:text-sm font-bold hover:bg-slate-700 transition">
+            🔀 重新打亂
+          </button>
+          <button id="s2NextBtn" onclick="nextPuzzleLandmark()" class="hidden px-5 py-1.5 rounded-full bg-gradient-to-r from-teal-300 to-sky-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg hover:scale-105 transition">
+            下一座冰島地標 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 視圖 4：關卡 3（光・維克鎮極光攝影師） ==================== -->
+  <section class="screen" id="screen-stage3">
+    <div class="storybook-panel w-full max-w-4xl p-3 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="goToMap()" class="px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-sky-200/35 text-xs sm:text-sm font-bold hover:bg-slate-700 transition">
+          ← 返回地圖
+        </button>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-300/45 text-purple-200">🌌 維克鎮・極光攝影師</span>
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/45 text-amber-200">100% 滿分照片：<span id="s3PerfectCount">0</span> / 3</span>
+          <span id="s3PhaseLabel" class="px-3 py-1 rounded-full bg-slate-800 border border-sky-200/35 text-sky-200">🌙 醞釀中</span>
+        </div>
+      </div>
+
+      <div id="s3FeedbackBanner" class="text-center text-xs sm:text-sm text-sky-100 bg-sky-500/15 border border-sky-200/30 rounded-xl px-4 py-2">
+        ⚠️ 嚴格過關條件：必須抓準 <strong>100% 光源爆發</strong> 瞬間按下快門，拍滿 3 張才算通關！
+      </div>
+
+      <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-teal-300/35 shadow-2xl bg-[#020612]">
+        <canvas id="canvasStage3" width="800" height="450" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+        <div id="shutterFlash" class="shutter-flash"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex-1 min-w-[200px] bg-slate-950/75 border border-sky-200/25 rounded-2xl p-3 flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="text-sky-200">取景框即時光源輝度</span>
+            <span id="s3MeterText" class="text-teal-300">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+            <div id="s3MeterFill" class="h-full w-0 bg-gradient-to-r from-sky-400 via-teal-300 to-purple-400 rounded-full transition-all duration-75"></div>
           </div>
         </div>
-        <div class="shutter-flash" id="shutter-flash"></div>
+        <button onclick="takeAuroraPhoto()" class="px-6 py-3 rounded-full bg-gradient-to-r from-teal-300 via-sky-300 to-amber-200 text-slate-950 font-black text-sm shadow-lg hover:scale-105 active:scale-95 transition">
+          📸 按下快門 (空白鍵)
+        </button>
       </div>
-      <div class="meter-wrap"><div class="meter-fill" id="meter-fill"></div></div>
-      <p style="text-align:center; color:var(--muted); font-size:13px; margin:4px 0 0;">
-        盯緊觀景窗！當極光強度衝上 <strong>100%（95% 以上）</strong> 的瞬間按下快門，拍滿 3 張即可通關！
-      </p>
-      <div class="btn-row">
-        <button class="btn" onclick="goMap()">返回冰島地圖</button>
-        <button class="btn primary" onclick="takeAuroraPhoto()">📸 按下快門</button>
-      </div>
-    </section>
 
-    <!-- FINAL CITY -->
-    <section id="screen-final" class="screen">
-      <div class="final-stage">
-        <img src="images/iceland-city-final.JPEG" alt="雷克雅維克港灣剪影" class="final-img" />
-        <div class="final-mask" id="final-mask" style="width:100%;"></div>
-        <div class="final-badge" id="final-badge">顯影進度：0%</div>
+      <div id="photoStrip" class="flex items-center gap-3 overflow-x-auto pb-1 min-h-[108px] bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+        <span class="text-xs sm:text-sm text-sky-200/65 mx-auto text-center">拍下 3 張「100% 光源」滿分極光照片即可解鎖東部埃伊爾斯塔濟未來之城！</span>
       </div>
-      <div class="status-bar">
-        <div class="stat-box"><div class="stat-title">關卡 1（火）</div><div class="stat-val" id="f-s1">0</div></div>
-        <div class="stat-box"><div class="stat-title">關卡 2（冰）</div><div class="stat-val" id="f-s2">0</div></div>
-        <div class="stat-box"><div class="stat-title">關卡 3（光）</div><div class="stat-val" id="f-s3">0</div></div>
-        <div class="stat-box"><div class="stat-title">總能量</div><div class="stat-val" id="f-total">0 / 2200</div></div>
+    </div>
+  </section>
+
+  <!-- ==================== 視圖 5：最終點位 4「埃伊爾斯塔濟・永續未來之城剪影顯影」 ==================== -->
+  <section class="screen" id="screen-city">
+    <div class="storybook-panel w-full max-w-4xl p-4 sm:p-6 flex flex-col gap-4">
+      <div class="text-center">
+        <h2 class="text-2xl sm:text-3xl font-black bg-gradient-to-r from-amber-200 via-teal-200 to-sky-200 bg-clip-text text-transparent">
+          🏙️ 埃伊爾斯塔濟・永續未來之城顯影結算
+        </h2>
+        <p class="text-sky-100/85 text-xs sm:text-sm mt-1">
+          根據你在三大關卡累積的總能量（滿分門檻 2,200 分），雷克雅維克港灣與湖面倒影正由左至右掃描顯影！
+        </p>
       </div>
-      <div class="btn-row">
-        <button class="btn" onclick="goMap()">返回冰島地圖</button>
-        <button class="btn primary" onclick="location.reload()">重新開始探索</button>
+
+      <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-amber-200/40 shadow-2xl bg-[#030b16]">
+        <!-- 底層：暗色剪影 -->
+        <div class="absolute inset-0" style="filter: grayscale(100%) brightness(0.24) contrast(1.25);">
+          <img
+            src="images/iceland-city-final.JPEG"
+            alt="雷克雅維克港灣剪影"
+            class="absolute inset-0 w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="0 0 800 450" class="w-full h-full block" style="display:none;" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#6b8eb5"/>
+            <rect y="280" width="800" height="170" fill="#46698e"/>
+            <g fill="#2b3d4f">
+              <rect x="42" y="210" width="52" height="70"/><polygon points="36,210 68,180 100,210"/>
+              <rect x="125" y="185" width="46" height="95"/><polygon points="120,185 148,118 176,185"/>
+              <rect x="210" y="215" width="120" height="65"/><circle cx="235" cy="215" r="18"/><circle cx="270" cy="215" r="18"/><circle cx="305" cy="215" r="18"/>
+              <rect x="370" y="198" width="108" height="82"/><polygon points="364,198 424,166 484,198"/>
+              <rect x="520" y="212" width="82" height="68"/><polygon points="514,212 561,182 608,212"/>
+              <rect x="652" y="110" width="38" height="170"/><polygon points="652,110 671,72 690,110"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 上層：彩色顯影 -->
+        <div
+          id="cityRevealLayer"
+          class="absolute inset-0 transition-all duration-[1800ms] ease-out"
+          style="clip-path: inset(0 100% 0 0);"
+        >
+          <img
+            src="images/iceland-city-final.JPEG"
+            alt="雷克雅維克港灣彩色繪本"
+            class="absolute inset-0 w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="0 0 800 450" class="w-full h-full block" style="display:none;" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="harborSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#88a8cc"/><stop offset="65%" stop-color="#b8d0e8"/><stop offset="100%" stop-color="#d8e3ed"/>
+              </linearGradient>
+              <linearGradient id="harborLake" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6084ad"/><stop offset="100%" stop-color="#90b4d8"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="280" fill="url(#harborSky)"/>
+            <rect y="280" width="800" height="170" fill="url(#harborLake)"/>
+            <g>
+              <rect x="38" y="218" width="54" height="62" fill="#f8fafc"/><polygon points="34,218 65,190 96,218" fill="#475569"/>
+              <rect x="118" y="190" width="50" height="90" fill="#fefce8"/><polygon points="114,190 143,118 172,190" fill="#166534"/>
+              <rect x="206" y="218" width="128" height="62" fill="#fef3c7"/><path d="M206,218 Q228,188 250,218 Q270,188 290,218 Q312,188 334,218 Z" fill="#fef3c7"/>
+              <rect x="366" y="198" width="112" height="82" fill="#f1f5f9"/><polygon points="360,198 422,166 484,198" fill="#0369a1"/>
+              <rect x="514" y="214" width="84" height="66" fill="#fef9c3"/><polygon points="508,214 556,184 604,214" fill="#15803d"/>
+              <rect x="652" y="114" width="38" height="166" fill="#e2e8f0"/><polygon points="652,114 671,74 690,114" fill="#cbd5e1"/>
+            </g>
+            <g fill="#fde047">
+              <rect x="52" y="232" width="10" height="12"/><rect x="70" y="232" width="10" height="12"/>
+              <rect x="136" y="212" width="14" height="22" rx="7"/>
+              <rect x="228" y="236" width="14" height="18"/><rect x="262" y="236" width="14" height="18"/><rect x="296" y="236" width="14" height="18"/>
+              <rect x="386" y="220" width="12" height="16"/><rect x="406" y="220" width="12" height="16"/><rect x="426" y="220" width="12" height="16"/><rect x="446" y="220" width="12" height="16"/>
+              <rect x="386" y="246" width="12" height="16"/><rect x="406" y="246" width="12" height="16"/><rect x="426" y="246" width="12" height="16"/><rect x="446" y="246" width="12" height="16"/>
+              <rect x="530" y="232" width="12" height="14"/><rect x="550" y="232" width="12" height="14"/><rect x="570" y="232" width="12" height="14"/>
+            </g>
+            <g opacity="0.52">
+              <rect x="118" y="280" width="50" height="82" fill="#fefce8"/><polygon points="114,362 143,432 172,362" fill="#166534"/>
+              <rect x="206" y="280" width="128" height="58" fill="#fef08a"/>
+              <rect x="366" y="280" width="112" height="72" fill="#fde047"/>
+              <rect x="514" y="280" width="84" height="60" fill="#fef9c3"/>
+              <rect x="652" y="280" width="38" height="110" fill="#cbd5e1"/><polygon points="652,390 671,430 690,390" fill="#f97316"/>
+            </g>
+            <rect y="278" width="800" height="4" fill="#1e293b"/>
+          </svg>
+        </div>
+
+        <div
+          id="cityScanLine"
+          class="absolute top-0 bottom-0 w-1 bg-gradient-to-b from-amber-200 via-teal-300 to-sky-300 shadow-[0_0_24px_rgba(94,234,212,0.95)] transition-all duration-[1800ms] ease-out pointer-events-none"
+          style="left: 0%;"
+        ></div>
+
+        <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-slate-950/80 border border-amber-200/50 text-xs font-black text-amber-200 backdrop-blur">
+          顯影進度：<span id="cityRevealPct">0%</span>
+        </div>
       </div>
-    </section>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+        <div class="bg-slate-950/70 border border-amber-300/25 rounded-2xl p-2.5">
+          <div class="text-[11px] text-amber-200">🔥 關卡 1</div>
+          <div id="cityScore1" class="text-lg sm:text-2xl font-black text-white">0</div>
+        </div>
+        <div class="bg-slate-950/70 border border-sky-300/25 rounded-2xl p-2.5">
+          <div class="text-[11px] text-sky-200">🧩 關卡 2</div>
+          <div id="cityScore2" class="text-lg sm:text-2xl font-black text-white">0</div>
+        </div>
+        <div class="bg-slate-950/70 border border-purple-300/25 rounded-2xl p-2.5">
+          <div class="text-[11px] text-purple-200">🌌 關卡 3</div>
+          <div id="cityScore3" class="text-lg sm:text-2xl font-black text-white">0</div>
+        </div>
+        <div class="bg-slate-950/70 border border-teal-300/40 rounded-2xl p-2.5">
+          <div class="text-[11px] text-teal-200">⚡ 總能量 / 階段</div>
+          <div id="cityTotalScore" class="text-lg sm:text-2xl font-black text-amber-300">0</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-500/10 border border-sky-200/25 rounded-2xl p-3 text-center">
+        <div class="text-xs text-sky-200">目前城市等級稱號：<strong id="cityRankTitle" class="text-amber-200 text-sm sm:text-base ml-1">藍湖溫泉啟蒙</strong></div>
+        <p class="text-[11px] sm:text-xs text-sky-100/80 mt-1">
+          位於冰島東部的<strong>埃伊爾斯塔濟（Egilsstaðir）</strong>是東部綠能與交通核心重鎮，結合地熱、水力與極光觀光，邁向永續未來！
+        </p>
+      </div>
+
+      <div id="cityUnlockList" class="bg-slate-950/65 border border-sky-200/20 rounded-2xl p-3 text-xs sm:text-sm grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="goToMap()" class="px-6 py-2.5 rounded-full bg-slate-800 border border-sky-200/40 font-bold text-sm hover:bg-slate-700 transition">← 返回冰島地圖</button>
+        <button onclick="resetAllProgress()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-300 via-teal-300 to-amber-200 text-slate-950 font-black text-sm shadow-lg hover:scale-105 transition">🔄 重新探索冰島</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 過關達標彈窗（並排：返回冰島地圖 + 繼續遊戲） -->
+  <div class="modal-backdrop" id="winModal">
+    <div class="storybook-panel w-full max-w-md p-6 text-center">
+      <div id="winEmoji" class="text-5xl mb-2">🎉</div>
+      <h2 id="winTitle" class="text-2xl font-black text-white">關卡完成！</h2>
+      <div id="winScoreText" class="text-amber-200 font-bold mt-1"></div>
+      <div id="winFact" class="bg-sky-500/15 border border-sky-200/30 rounded-xl p-3.5 my-4 text-sm text-sky-50 text-left leading-relaxed"></div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="manualReturnToMap()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-300 to-teal-300 text-slate-950 font-black shadow-lg hover:scale-105 transition">
+          返回冰島地圖
+        </button>
+        <button onclick="continueCurrentStage()" class="px-6 py-2.5 rounded-full bg-slate-800 border border-amber-200/50 text-amber-100 font-black shadow-lg hover:bg-slate-700 hover:scale-105 transition">
+          繼續遊戲
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- GUIDED POPUP MODAL -->
-  <div class="modal-overlay" id="guide-modal">
-    <div class="modal-card">
-      <div class="modal-icon" id="modal-icon">🎉</div>
-      <h2 class="modal-title" id="modal-title">過關成功！</h2>
-      <p class="modal-desc" id="modal-desc"></p>
-      <button class="btn primary" id="modal-btn">返回冰島地圖</button>
+  <!-- 關卡 1 失敗重試彈窗 -->
+  <div class="modal-backdrop" id="failModal">
+    <div class="storybook-panel w-full max-w-sm p-6 text-center">
+      <div class="text-5xl mb-2">🌋</div>
+      <h2 class="text-xl font-black text-rose-300">護盾歸零！</h2>
+      <p class="text-sky-100 text-sm my-3">熔岩來勢洶洶，再試一次閃避火球並接滿 3 盆溫泉水吧！</p>
+      <div class="flex justify-center gap-3">
+        <button onclick="retryStage1()" class="px-5 py-2 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 font-black text-sm">再試一次</button>
+        <button onclick="closeFailAndReturn()" class="px-5 py-2 rounded-full bg-slate-800 border border-white/20 text-sm font-bold">返回地圖</button>
+      </div>
     </div>
   </div>
 
   <script>
     const state = {
-      done: { 1: false, 2: false, 3: false },
-      score: { 1: 0, 2: 0, 3: 0 }
+      completed: [false, false, false],
+      scores: [0, 0, 0]
     };
 
-    const puzzles = [
-      { name: "哈爾格林姆大教堂", img: "images/hallgrimskirkja.JPEG", info: "雷克雅維克最著名的地標，外觀靈感來自冰島的玄武岩柱狀節理。" },
-      { name: "教堂山（草帽山）", img: "images/kirkjufell.JPEG", info: "位於斯奈山半島，是冰島最常被拍攝的夢幻山峰與瀑布組合。" },
-      { name: "藍湖溫泉", img: "images/blue-lagoon.JPEG", info: "富含矽土與礦物質的乳藍色地熱溫泉，是冰島最具代表性的療癒景點。" },
-      { name: "瓦特納冰川", img: "images/vatnajokull.JPEG", info: "歐洲體積最大的冰川，覆蓋冰島約 8% 的國土面積。" },
-      { name: "史托克間歇泉", img: "images/strokkur.JPEG", info: "位於金圈地熱區，大約每 5 至 10 分鐘就會噴發一次熱水柱。" },
-      { name: "斯科加瀑布", img: "images/skogafoss.JPEG", info: "冰島南岸壯麗的寬幅瀑布，晴天時水霧中常能看見雙層彩虹。" }
+    /* 6 大冰島著名地標資料（含 SVG Data URI 備案，確保 2x2 background-size: 200% 200% 完美裁切） */
+    const LANDMARKS = [
+      {
+        id: "hallgrim",
+        zh: "哈爾格林姆大教堂",
+        en: "Hallgrímskirkja",
+        img: "images/hallgrimskirkja.JPEG",
+        fact: "靈感來自冰島玄武岩柱狀節理，是雷克雅維克最高的地標建築（74.5 公尺）。",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><linearGradient id="gH" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d3557"/><stop offset="100%" stop-color="#457b9d"/></linearGradient></defs><rect width="240" height="180" fill="url(#gH)"/><circle cx="192" cy="36" r="16" fill="#fde68a" opacity="0.32"/><path d="M0 144 H240 V180 H0 Z" fill="#334155"/><rect x="64" y="98" width="12" height="46" fill="#cbd5e1"/><rect x="78" y="80" width="12" height="64" fill="#e2e8f0"/><rect x="92" y="60" width="12" height="84" fill="#f1f5f9"/><rect x="108" y="20" width="24" height="124" fill="#f8fafc"/><polygon points="108,20 120,6 132,20" fill="#ffffff"/><rect x="136" y="60" width="12" height="84" fill="#f1f5f9"/><rect x="150" y="80" width="12" height="64" fill="#e2e8f0"/><rect x="164" y="98" width="12" height="46" fill="#cbd5e1"/><rect x="115" y="108" width="10" height="36" rx="5" fill="#1e293b"/><rect x="117" y="42" width="6" height="24" rx="3" fill="#fde047" opacity="0.9"/></svg>`
+      },
+      {
+        id: "bluelagoon",
+        zh: "藍湖溫泉",
+        en: "Blue Lagoon",
+        img: "images/blue-lagoon.JPEG",
+        fact: "奶藍色溫泉富含矽土與礦物質，由附近地熱發電廠排出的溫水天然匯聚而成。",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#cbd5e1"/><polygon points="108,82 178,46 240,70 240,104 108,104" fill="#64748b"/><ellipse cx="64" cy="68" rx="44" ry="20" fill="#f8fafc" opacity="0.75"/><rect y="98" width="240" height="82" fill="#7dd3fc"/><path d="M88,124 Q158,86 228,124" fill="none" stroke="#334155" stroke-width="5"/><path d="M88,112 Q158,74 228,112" fill="none" stroke="#475569" stroke-width="2"/><circle cx="116" cy="96" r="4" fill="#fde047"/><circle cx="158" cy="82" r="4" fill="#fde047"/><circle cx="202" cy="96" r="4" fill="#fde047"/></svg>`
+      },
+      {
+        id: "kirkjufell",
+        zh: "教堂山與瀑布",
+        en: "Kirkjufell",
+        img: "images/kirkjufell.JPEG",
+        fact: "冰島最具代表性的箭頭尖錐山峰，與前景雙層瀑布組成經典明信片風景。",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4a261"/><stop offset="55%" stop-color="#e9c46a"/><stop offset="100%" stop-color="#2a9d8f"/></linearGradient></defs><rect width="240" height="180" fill="url(#gK)"/><polygon points="56,108 140,22 222,108" fill="#5c4b3b"/><polygon points="106,56 140,22 174,56 154,50 140,62 124,50" fill="#f4a261" opacity="0.72"/><rect x="0" y="104" width="240" height="76" fill="#3a6b35"/><path d="M0,126 Q90,118 240,136 V180 H0 Z" fill="#1d6f8a"/><path d="M36,106 Q46,128 32,150 L58,150 Q64,128 54,106 Z" fill="#e0f2fe"/><path d="M74,108 Q82,126 70,146 L90,146 Q96,126 88,108 Z" fill="#bae6fd"/></svg>`
+      },
+      {
+        id: "skogafoss",
+        zh: "斯科加瀑布",
+        en: "Skógafoss",
+        img: "images/skogafoss.JPEG",
+        fact: "寬約 25 公尺、落差 60 公尺的壯觀水簾，晴天時水霧常會折射出雙層彩虹！",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#7dd3fc"/><path d="M0,36 L78,48 L78,136 L0,136 Z" fill="#5c6b2f"/><path d="M240,32 L162,48 L162,136 L240,136 Z" fill="#4f5d29"/><rect x="78" y="48" width="84" height="88" fill="#e0f2fe"/><rect x="92" y="48" width="12" height="88" fill="#bae6fd"/><rect x="122" y="48" width="16" height="88" fill="#bae6fd"/><rect y="134" width="240" height="46" fill="#475569"/><ellipse cx="120" cy="136" rx="46" ry="10" fill="#f8fafc" opacity="0.72"/></svg>`
+      },
+      {
+        id: "vatnajokull",
+        zh: "瓦特納冰川",
+        en: "Vatnajökull",
+        img: "images/vatnajokull.JPEG",
+        fact: "歐洲體積最大的冰川，覆蓋冰島約 8% 國土，冰層底下還隱藏著多座活火山。",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#cbd5e1"/><rect y="112" width="240" height="68" fill="#7da0b8"/><path d="M0,62 L24,54 L46,66 L70,50 L96,62 L122,48 L148,60 L176,48 L206,62 L240,52 V114 H0 Z" fill="#e0f2fe"/><path d="M0,84 L28,74 L56,88 L88,70 L120,86 L154,72 L188,88 L218,74 L240,84 V114 H0 Z" fill="#38bdf8" opacity="0.72"/><rect y="156" width="240" height="24" fill="#4b5320"/><ellipse cx="86" cy="136" rx="18" ry="5" fill="#f0f9ff" opacity="0.8"/></svg>`
+      },
+      {
+        id: "strokkur",
+        zh: "史托克間歇泉",
+        en: "Strokkur",
+        img: "images/strokkur.JPEG",
+        fact: "每隔 5～10 分鐘就會噴發一次，滾燙水柱最高可衝達 20 至 30 公尺！",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#94b8d0"/><path d="M0,104 Q120,90 240,104 V180 H0 Z" fill="#b08968"/><ellipse cx="120" cy="126" rx="58" ry="18" fill="#0ea5e9"/><path d="M90,126 Q102,78 120,66 Q138,78 150,126 Z" fill="#38bdf8"/><path d="M108,120 Q114,48 120,30 Q126,48 132,120 Z" fill="#f0f9ff"/><circle cx="96" cy="76" r="14" fill="#e0f2fe" opacity="0.65"/><circle cx="144" cy="72" r="12" fill="#e0f2fe" opacity="0.65"/></svg>`
+      }
     ];
 
-    function showModal(icon, title, desc, btnText, onConfirm) {
-      document.getElementById('modal-icon').textContent = icon;
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-desc').textContent = desc;
-      const btn = document.getElementById('modal-btn');
-      btn.textContent = btnText;
-      btn.onclick = () => {
-        document.getElementById('guide-modal').classList.remove('show');
-        if (onConfirm) onConfirm();
-      };
-      document.getElementById('guide-modal').classList.add('show');
+    function svgToDataUri(svgStr) {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}`;
+    }
+
+    const STAGE_FACTS = {
+      1: "🔥 <strong>法格拉達爾斯火山（Fagradalsfjall）：</strong>位於雷克雅維克附近的雷克雅內斯半島，熾熱熔岩河沿著玄武岩山谷緩緩流動！",
+      2: "🧩 <strong>歐亞與北美板塊交界：</strong>冰島位於中大西洋洋脊上，兩大板塊每年約以 2 公分的距離緩緩分離，塑造出壯麗的地標景觀！",
+      3: "🌌 <strong>維克鎮 100% 極光攝影：</strong>太陽風帶電粒子撞擊高空大氣分子時，會在最強爆發瞬間舞出 100% 輝度的翡翠綠與紫紅極光！"
+    };
+
+    /* 音效引擎 */
+    let audioCtx = null;
+    function playTone(freq, dur = 0.14, type = "sine", vol = 0.09, endFreq = null) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + dur);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
     }
 
     function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function goToMap() {
+      s1Running = false;
+      s3Running = false;
+      updateMapUI();
+      drawSatelliteMap();
+      showScreen("screen-map");
+    }
+
+    function tryStartStage(num) {
+      if (num === 2 && !state.completed[0]) return;
+      if (num === 3 && !state.completed[1]) return;
+      if (num === 2) startStage2();
+      if (num === 3) startStage3();
+    }
+
+    /* ==================== 1. 冰島衛星地圖 ==================== */
+    const mapCanvas = document.getElementById("canvasMap");
+    const mctx = mapCanvas.getContext("2d");
+
+    function drawSatelliteMap() {
+      const W = 800, H = 450;
+      const ocean = mctx.createRadialGradient(400, 230, 60, 400, 230, 450);
+      ocean.addColorStop(0, "#1d4ed8");
+      ocean.addColorStop(0.55, "#1e3a8a");
+      ocean.addColorStop(1, "#0f172a");
+      mctx.fillStyle = ocean;
+      mctx.fillRect(0, 0, W, H);
+
+      const islandPath = new Path2D();
+      islandPath.moveTo(162, 128);
+      islandPath.lineTo(188, 92); islandPath.lineTo(212, 108); islandPath.lineTo(234, 78);
+      islandPath.lineTo(266, 94); islandPath.lineTo(280, 128); islandPath.lineTo(318, 110);
+      islandPath.lineTo(346, 124); islandPath.lineTo(382, 92); islandPath.lineTo(418, 100);
+      islandPath.lineTo(436, 126); islandPath.lineTo(466, 90); islandPath.lineTo(506, 96);
+      islandPath.lineTo(548, 84); islandPath.lineTo(584, 104); islandPath.lineTo(622, 94);
+      islandPath.lineTo(656, 124); islandPath.lineTo(686, 162); islandPath.lineTo(668, 198);
+      islandPath.lineTo(692, 232); islandPath.lineTo(670, 268); islandPath.lineTo(640, 294);
+      islandPath.lineTo(598, 322); islandPath.lineTo(546, 344); islandPath.lineTo(494, 366);
+      islandPath.lineTo(430, 380); islandPath.lineTo(370, 378); islandPath.lineTo(312, 354);
+      islandPath.lineTo(256, 348); islandPath.lineTo(214, 322); islandPath.lineTo(194, 290);
+      islandPath.lineTo(172, 268); islandPath.lineTo(194, 242); islandPath.lineTo(160, 214);
+      islandPath.lineTo(148, 180); islandPath.lineTo(170, 154); islandPath.closePath();
+
+      const landGrad = mctx.createRadialGradient(410, 235, 30, 410, 235, 290);
+      landGrad.addColorStop(0, "#64748b");
+      landGrad.addColorStop(0.45, "#4d6b47");
+      landGrad.addColorStop(0.85, "#2f5133");
+      landGrad.addColorStop(1, "#1e3a24");
+      mctx.fillStyle = landGrad;
+      mctx.fill(islandPath);
+
+      mctx.save();
+      mctx.clip(islandPath);
+      const drawGlacier = (pts) => {
+        mctx.beginPath();
+        pts.forEach((p, idx) => idx === 0 ? mctx.moveTo(p[0], p[1]) : mctx.lineTo(p[0], p[1]));
+        mctx.closePath();
+        mctx.fillStyle = "#f1f5f9";
+        mctx.fill();
+      };
+      drawGlacier([[482, 240], [520, 214], [575, 222], [608, 252], [592, 294], [542, 314], [492, 296], [472, 266]]);
+      drawGlacier([[302, 244], [336, 218], [368, 224], [360, 248], [322, 258]]);
+      drawGlacier([[382, 206], [412, 194], [438, 214], [428, 236], [392, 234]]);
+      drawGlacier([[364, 338], [394, 330], [412, 344], [392, 356], [366, 352]]);
+      mctx.restore();
+
+      mctx.strokeStyle = "rgba(186, 230, 253, 0.7)";
+      mctx.lineWidth = 2;
+      mctx.stroke(islandPath);
     }
 
     function updateMapUI() {
-      const doneCount = [1,2,3].filter(k => state.done[k]).length;
-      const total = state.score[1] + state.score[2] + state.score[3];
-      document.getElementById('stat-progress').textContent = `${doneCount} / 3 (${Math.round(doneCount/3*100)}%)`;
-      document.getElementById('stat-score').textContent = `${total} / 2200`;
-      document.getElementById('stat-detail').textContent = `火 ${state.score[1]} ｜ 冰 ${state.score[2]} ｜ 光 ${state.score[3]}`;
+      const done = state.completed.filter(Boolean).length;
+      const pct = Math.round((done / 3) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${done} / 3 (${pct}%)`;
+      document.getElementById("mapTotalScore").textContent = state.scores.reduce((a, b) => a + b, 0);
 
-      const n1 = document.getElementById('node-1');
-      const n2 = document.getElementById('node-2');
-      const n3 = document.getElementById('node-3');
-      const n4 = document.getElementById('node-4');
+      const n1 = document.getElementById("node1");
+      const n2 = document.getElementById("node2");
+      const n3 = document.getElementById("node3");
+      const nCity = document.getElementById("nodeCity");
+      const banner = document.getElementById("mapGuideBanner");
 
-      n1.classList.toggle('done', state.done[1]);
-      n1.classList.toggle('pulse', !state.done[1]);
+      n1.className = "city-node " + (state.completed[0] ? "completed" : "current");
+      n2.className = "city-node " + (state.completed[1] ? "completed" : state.completed[0] ? "current" : "locked");
+      n3.className = "city-node " + (state.completed[2] ? "completed" : state.completed[1] ? "current" : "locked");
 
-      n2.disabled = !state.done[1];
-      n2.classList.toggle('done', state.done[2]);
-      n2.classList.toggle('pulse', state.done[1] && !state.done[2]);
+      const badges = ["badge1", "badge2", "badge3"];
+      state.completed.forEach((ok, idx) => {
+        const el = document.getElementById(badges[idx]);
+        el.className = ok
+          ? "px-2.5 py-0.5 rounded-full bg-teal-400/25 text-teal-100 border border-teal-200/50"
+          : "px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10";
+      });
 
-      n3.disabled = !state.done[2];
-      n3.classList.toggle('done', state.done[3]);
-      n3.classList.toggle('pulse', state.done[2] && !state.done[3]);
-
-      if (doneCount === 3) {
-        n4.style.display = 'flex';
-        n4.classList.add('pulse');
-        document.getElementById('banner').textContent = '🎉 三關全破！請點擊地圖東部閃耀的新點位【4. 埃伊爾斯塔濟未來之城】查看結算！';
-      } else if (!state.done[1]) {
-        document.getElementById('banner').textContent = '請點擊閃爍的【關卡 1：雷克雅維克 — 法格拉達爾斯火山】接滿 3 盆溫泉水！';
-      } else if (!state.done[2]) {
-        document.getElementById('banner').textContent = '請點擊地圖北方閃爍的【關卡 2：亞庫來利 — 板塊重組環島拼圖】完成 3 座地標！';
+      if (done === 3) {
+        nCity.classList.remove("hidden");
+        document.getElementById("globalAurora").classList.add("active");
+        banner.innerHTML = "🎉 三關全破！請點擊東部閃耀的新點位 <strong>【4. 埃伊爾斯塔濟・未來之城】</strong> 開啟剪影顯影結算！";
       } else {
-        document.getElementById('banner').textContent = '請點擊地圖南方閃爍的【關卡 3：維克鎮 — 極光攝影師】拍下 3 張 100% 極光照片！';
+        nCity.classList.add("hidden");
+        document.getElementById("globalAurora").classList.remove("active");
+        if (!state.completed[0]) {
+          banner.innerHTML = "✨ 請點擊閃爍的【關卡 1：雷克雅維克 — 法格拉達爾斯火山】接滿 3 盆溫泉水！";
+        } else if (!state.completed[1]) {
+          banner.innerHTML = "🧩 關卡 1 完成！請點擊北部的【關卡 2：亞庫來利 — 冰島板塊重組拼圖】！";
+        } else {
+          banner.innerHTML = "🌌 關卡 2 完成！請點擊南端的【關卡 3：維克鎮 — 極光攝影師】拍下 3 張 100% 滿分極光！";
+        }
       }
     }
 
-    function goMap() {
-      stopVolcano();
-      stopAurora();
-      showScreen('screen-map');
-      updateMapUI();
+    let lastCompletedStage = 1;
+
+    function showStageWin(stageNum, title, earnedScore, emoji) {
+      lastCompletedStage = stageNum;
+      state.completed[stageNum - 1] = true;
+      state.scores[stageNum - 1] = Math.max(state.scores[stageNum - 1], earnedScore);
+      document.getElementById("winEmoji").textContent = emoji;
+      document.getElementById("winTitle").textContent = title;
+      document.getElementById("winScoreText").textContent = `本關最高能量：+${state.scores[stageNum - 1]}（本次 +${earnedScore}）`;
+      document.getElementById("winFact").innerHTML = STAGE_FACTS[stageNum];
+      document.getElementById("winModal").classList.add("active");
     }
 
-    function openLevel(n) {
-      stopVolcano();
-      stopAurora();
-      if (n === 1) {
-        showScreen('screen-l1');
-        startVolcano();
-      } else if (n === 2) {
-        showScreen('screen-l2');
-        initPuzzleLevel();
-      } else if (n === 3) {
-        showScreen('screen-l3');
-        startAurora();
+    function manualReturnToMap() {
+      document.getElementById("winModal").classList.remove("active");
+      goToMap();
+    }
+
+    function continueCurrentStage() {
+      document.getElementById("winModal").classList.remove("active");
+      if (lastCompletedStage === 1) {
+        s1Running = true;
+        requestAnimationFrame(loopStage1);
+      } else if (lastCompletedStage === 2) {
+        if (s2CurrentIndex < LANDMARKS.length - 1) {
+          nextPuzzleLandmark();
+        }
+      } else if (lastCompletedStage === 3) {
+        s3Running = true;
+        requestAnimationFrame(loopStage3);
       }
     }
 
-    /* ===== LEVEL 1: VOLCANO (WATER + FIRE) ===== */
-    let vTimer = null, vFill = 0, vBasins = 0, vBasinX = 50, vFinished = false;
-    const vStage = document.getElementById('volcano-stage');
-    const basinEl = document.getElementById('basin');
-
-    function moveBasin(clientX) {
-      const rect = vStage.getBoundingClientRect();
-      vBasinX = Math.max(10, Math.min(90, ((clientX - rect.left) / rect.width) * 100));
-      basinEl.style.left = vBasinX + '%';
+    function resetAllProgress() {
+      state.completed = [false, false, false];
+      state.scores = [0, 0, 0];
+      goToMap();
     }
-    vStage.addEventListener('pointermove', e => moveBasin(e.clientX));
-    vStage.addEventListener('pointerdown', e => moveBasin(e.clientX));
 
-    function startVolcano() {
-      vFill = 0; vBasins = 0; vFinished = false;
-      basinEl.style.setProperty('--fill', '0%');
-      document.getElementById('tub-text').textContent = '0%';
-      document.getElementById('l1-tub-count').textContent = '0';
-      document.getElementById('l1-score').textContent = state.score[1];
-      document.getElementById('banner').textContent = '關卡 1：接住 💧 溫泉水滴，閃避 🔥 火山岩漿火球！';
+    /* ==================== 2. 關卡 1：法格拉達爾斯火山 ==================== */
+    const c1 = document.getElementById("canvasStage1");
+    const ctx1 = c1.getContext("2d");
+    const W1 = c1.width, H1 = c1.height;
+    const VOLCANO_X = W1 * 0.42;
+    const VOLCANO_Y = H1 * 0.48;
+    const TARGET_TUBS = 3;
 
-      vTimer = setInterval(() => {
-        if (vFinished) return;
-        const isFire = Math.random() < 0.38;
-        const item = document.createElement('div');
-        item.className = 'falling-item';
-        item.textContent = isFire ? '🔥' : '💧';
-        let x = 42 + (Math.random() * 34 - 17);
-        let y = 46;
-        item.style.left = x + '%';
-        item.style.top = y + '%';
-        vStage.appendChild(item);
+    let s1Running = false;
+    let s1Score = 0, s1TubsDone = 0, s1Water = 0, s1DisplayWater = 0;
+    let s1Lives = 3, s1Crystals = 0, s1Wave = 1, s1WaveTimer = 0;
+    let s1EruptTimer = 0, s1Shake = 0, s1MagnetActive = false;
+    let s1Items = [], s1Particles = [], s1Floats = [], s1Waves = [];
+    const s1Player = { x: W1 / 2, y: H1 - 40, w: 102, h: 46, prevX: W1 / 2, slosh: 0 };
 
-        const speed = isFire ? 4.4 : 3.6;
-        const fall = setInterval(() => {
-          if (vFinished) { clearInterval(fall); item.remove(); return; }
-          y += speed;
-          item.style.top = y + '%';
+    function moveS1(clientX) {
+      const rect = c1.getBoundingClientRect();
+      const x = (clientX - rect.left) * (W1 / rect.width);
+      s1Player.x = Math.max(s1Player.w / 2 + 8, Math.min(W1 - s1Player.w / 2 - 8, x));
+    }
+    c1.addEventListener("mousemove", e => moveS1(e.clientX));
+    c1.addEventListener("touchmove", e => { e.preventDefault(); moveS1(e.touches[0].clientX); }, { passive: false });
 
-          if (y >= 81 && y <= 92 && Math.abs(x - vBasinX) < 11) {
-            clearInterval(fall);
-            item.remove();
-            if (isFire) {
-              vFill = Math.max(0, vFill - 25);
-              state.score[1] = Math.max(0, state.score[1] - 30);
-              vStage.classList.remove('shake');
-              void vStage.offsetWidth;
-              vStage.classList.add('shake');
-            } else {
-              vFill += 25;
-              if (vFill >= 100) {
-                vFill = 0;
-                vBasins++;
-                state.score[1] = Math.min(660, Math.max(state.score[1] + 220, vBasins * 220));
-                document.getElementById('l1-tub-count').textContent = Math.min(vBasins, 3);
-                if (vBasins >= 3) {
-                  vFinished = true;
-                  stopVolcano();
-                  state.done[1] = true;
-                  state.score[1] = Math.max(state.score[1], 660);
-                  document.getElementById('l1-score').textContent = state.score[1];
-                  showModal(
-                    '🔥',
-                    '關卡 1 完成！溫泉浴盆已接滿',
-                    '你成功從法格拉達爾斯火山接滿了 3 盆地熱溫泉水並閃過岩漿火球！請先返回冰島地圖，接著點擊閃爍的【2. 亞庫來利】展開板塊拼圖挑戰。',
-                    '返回冰島地圖',
-                    goMap
-                  );
-                }
-              }
-            }
-            basinEl.style.setProperty('--fill', vFill + '%');
-            document.getElementById('tub-text').textContent = `${vFill}%`;
-            document.getElementById('l1-score').textContent = state.score[1];
-          } else if (y > 105) {
-            clearInterval(fall);
-            item.remove();
+    function startStage1() {
+      showScreen("screen-stage1");
+      s1Score = 0; s1TubsDone = 0; s1Water = 0; s1DisplayWater = 0;
+      s1Lives = 3; s1Crystals = 0; s1Wave = 1; s1WaveTimer = 0;
+      s1EruptTimer = 24; s1Shake = 0; s1MagnetActive = false;
+      s1Player.w = 102; s1Player.x = W1 / 2;
+      s1Items = []; s1Particles = []; s1Floats = []; s1Waves = [];
+      updateS1Hud();
+      s1Running = true;
+      requestAnimationFrame(loopStage1);
+    }
+    function retryStage1() { document.getElementById("failModal").classList.remove("active"); startStage1(); }
+    function closeFailAndReturn() { document.getElementById("failModal").classList.remove("active"); goToMap(); }
+
+    function updateS1Hud() {
+      document.getElementById("s1Tubs").textContent = s1TubsDone;
+      document.getElementById("s1Water").textContent = `${Math.round(s1Water)}%`;
+      document.getElementById("s1Crystals").textContent = s1Crystals;
+      document.getElementById("s1Score").textContent = s1Score;
+      document.getElementById("s1Lives").textContent = "❤️".repeat(Math.max(0, s1Lives)) + "🖤".repeat(Math.max(0, 3 - s1Lives));
+      document.getElementById("upgWide").disabled = s1Crystals < 3 || s1Player.w >= 174;
+      document.getElementById("upgMagnet").disabled = s1Crystals < 4 || s1MagnetActive;
+      document.getElementById("upgShield").disabled = s1Crystals < 3 || s1Lives >= 3;
+      document.getElementById("upgWide").querySelector(".upg-cost").textContent = s1Player.w >= 174 ? "已達最寬" : "花費 3 結晶";
+      document.getElementById("upgMagnet").querySelector(".upg-cost").textContent = s1MagnetActive ? "已啟動" : "花費 4 結晶";
+    }
+
+    function buyUpgrade(type) {
+      if (!s1Running) return;
+      if (type === "wide" && s1Crystals >= 3 && s1Player.w < 174) {
+        s1Crystals -= 3; s1Player.w += 24; playTone(880, 0.16, "triangle", 0.1, 1320);
+        s1Floats.push({ x: s1Player.x, y: s1Player.y - 36, text: "浴盆擴寬！", color: "#fde68a", life: 1.2 });
+      } else if (type === "magnet" && s1Crystals >= 4 && !s1MagnetActive) {
+        s1Crystals -= 4; s1MagnetActive = true; playTone(880, 0.16, "triangle", 0.1, 1320);
+        s1Floats.push({ x: s1Player.x, y: s1Player.y - 36, text: "藍湖磁力啟動！", color: "#5eead4", life: 1.2 });
+      } else if (type === "shield" && s1Crystals >= 3 && s1Lives < 3) {
+        s1Crystals -= 3; s1Lives++; playTone(523, 0.25, "sine", 0.12, 1046);
+        s1Floats.push({ x: s1Player.x, y: s1Player.y - 36, text: "護盾 +1！", color: "#34d399", life: 1.2 });
+      }
+      updateS1Hud();
+    }
+
+    function s1Erupt() {
+      s1Shake = 8;
+      for (let i = 0; i < 14; i++) {
+        s1Particles.push({
+          x: VOLCANO_X + (Math.random() - 0.5) * 44, y: VOLCANO_Y,
+          vx: (Math.random() - 0.5) * 5, vy: -Math.random() * 5.2 - 1.5,
+          size: Math.random() * 8 + 4, life: 1,
+          color: Math.random() > 0.4 ? "rgba(251,146,60,0.9)" : "rgba(254,240,138,0.8)"
+        });
+      }
+      const count = 2 + Math.min(s1Wave, 5);
+      for (let i = 0; i < count; i++) {
+        const r = Math.random();
+        let type = "spring";
+        if (r > 0.72) type = "lava";
+        else if (r > 0.48) type = "crystal";
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.15;
+        const speed = 6.2 + Math.random() * 2.6;
+        s1Items.push({
+          type, x: VOLCANO_X + (Math.random() - 0.5) * 26, y: VOLCANO_Y,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          r: type === "crystal" ? 13 : 12, rot: Math.random() * Math.PI
+        });
+      }
+    }
+
+    function loopStage1() {
+      if (!s1Running) return;
+      ctx1.clearRect(0, 0, W1, H1);
+      ctx1.save();
+      if (s1Shake > 0) {
+        ctx1.translate((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 3);
+        s1Shake--;
+      }
+
+      for (let i = s1Waves.length - 1; i >= 0; i--) {
+        const w = s1Waves[i]; w.r += 26; w.life -= 0.03;
+        if (w.life <= 0) { s1Waves.splice(i, 1); continue; }
+        ctx1.save(); ctx1.globalAlpha = w.life; ctx1.strokeStyle = "#5eead4"; ctx1.lineWidth = 12 * w.life;
+        ctx1.beginPath(); ctx1.arc(w.x, w.y, w.r, 0, Math.PI * 2); ctx1.stroke(); ctx1.restore();
+      }
+      s1WaveTimer++; if (s1WaveTimer > 520) { s1Wave++; s1WaveTimer = 0; }
+      s1EruptTimer--; if (s1EruptTimer <= 0) { s1Erupt(); s1EruptTimer = Math.max(38, 60 - s1Wave * 4); }
+
+      for (let i = s1Items.length - 1; i >= 0; i--) {
+        const it = s1Items[i];
+        it.vy += 0.21;
+        if (s1MagnetActive && it.type !== "lava" && it.vy > 0 && Math.abs(it.x - s1Player.x) < 175 && it.y > H1 - 240) {
+          it.x += (s1Player.x - it.x) * 0.085;
+        }
+        it.x += it.vx; it.y += it.vy; it.rot += 0.05;
+
+        ctx1.save(); ctx1.translate(it.x, it.y);
+        if (it.type === "spring") {
+          ctx1.fillStyle = "#38bdf8"; ctx1.shadowColor = "#7dd3fc"; ctx1.shadowBlur = 14;
+          ctx1.beginPath(); ctx1.arc(0, 0, it.r, 0, Math.PI * 2); ctx1.fill();
+          ctx1.strokeStyle = "#ffffff"; ctx1.lineWidth = 1.8; ctx1.stroke();
+          ctx1.fillStyle = "#e0f2fe"; ctx1.beginPath(); ctx1.arc(-4, -4, 4, 0, Math.PI * 2); ctx1.fill();
+        } else if (it.type === "crystal") {
+          ctx1.rotate(it.rot); ctx1.fillStyle = "#fde047"; ctx1.shadowColor = "#fef08a"; ctx1.shadowBlur = 16;
+          ctx1.beginPath(); ctx1.moveTo(0, -14); ctx1.lineTo(12, 0); ctx1.lineTo(0, 14); ctx1.lineTo(-12, 0); ctx1.closePath(); ctx1.fill();
+          ctx1.strokeStyle = "#fff"; ctx1.lineWidth = 1.5; ctx1.stroke();
+        } else {
+          ctx1.fillStyle = "#dc2626"; ctx1.shadowColor = "#ef4444"; ctx1.shadowBlur = 18;
+          ctx1.beginPath(); ctx1.arc(0, 0, 14, 0, Math.PI * 2); ctx1.fill();
+          ctx1.fillStyle = "#fdba74"; ctx1.beginPath(); ctx1.arc(-3, -3, 6, 0, Math.PI * 2); ctx1.fill();
+        }
+        ctx1.restore();
+
+        if (it.vy > 0 && it.y + it.r >= s1Player.y - s1Player.h / 2 && it.y - it.r <= s1Player.y + s1Player.h / 2 && Math.abs(it.x - s1Player.x) <= s1Player.w / 2 + 8) {
+          if (it.type === "spring") {
+            s1Score += 10; s1Water = Math.min(100, s1Water + 8); playTone(460, 0.1, "sine", 0.08, 700);
+            s1Floats.push({ x: it.x, y: it.y - 10, text: "+8% 水", color: "#bae6fd", life: 1 });
+          } else if (it.type === "crystal") {
+            s1Score += 25; s1Crystals++; s1Water = Math.min(100, s1Water + 20); playTone(880, 0.14, "triangle", 0.1, 1300);
+            s1Floats.push({ x: it.x, y: it.y - 10, text: "+20% 結晶", color: "#fde68a", life: 1 });
+          } else {
+            s1Lives--; s1Shake = 14; playTone(160, 0.2, "sawtooth", 0.1, 70);
+            s1Floats.push({ x: it.x, y: it.y - 10, text: "-1 護盾", color: "#fb7185", life: 1 });
+            if (s1Lives <= 0) { updateS1Hud(); s1Running = false; document.getElementById("failModal").classList.add("active"); return; }
           }
-        }, 45);
-      }, 550);
+          s1Items.splice(i, 1);
+
+          if (s1Water >= 100) {
+            s1TubsDone++; s1Score += 60; if (s1Lives < 3) s1Lives++;
+            playTone(523, 0.3, "sine", 0.12, 1046);
+            s1Waves.push({ x: s1Player.x, y: s1Player.y, r: 22, life: 1 });
+            let purified = 0;
+            for (let j = s1Items.length - 1; j >= 0; j--) {
+              if (s1Items[j].type === "lava") { s1Items.splice(j, 1); purified++; s1Score += 15; }
+            }
+            s1Floats.push({ x: s1Player.x, y: s1Player.y - 44, text: `第 ${s1TubsDone} 盆完成！淨化 ${purified} 顆岩漿`, color: "#5eead4", life: 1.5 });
+            s1Water = 0;
+            if (s1TubsDone === TARGET_TUBS) {
+              setTimeout(() => { s1Running = false; showStageWin(1, "🔥 火・雷克雅維克 完成！", s1Score, "♨️"); }, 500);
+            } else if (s1TubsDone > TARGET_TUBS) {
+              state.scores[0] = Math.max(state.scores[0], s1Score);
+            }
+          }
+          updateS1Hud();
+          continue;
+        }
+        if (it.y > H1 + 30) s1Items.splice(i, 1);
+      }
+
+      s1DisplayWater += (s1Water - s1DisplayWater) * 0.14;
+      const dx = s1Player.x - s1Player.prevX; s1Player.prevX = s1Player.x;
+      s1Player.slosh = s1Player.slosh * 0.84 + Math.max(-0.22, Math.min(0.22, dx * 0.016));
+      const left = s1Player.x - s1Player.w / 2, top = s1Player.y - s1Player.h / 2;
+
+      ctx1.save();
+      ctx1.beginPath(); ctx1.moveTo(left, top); ctx1.lineTo(left + s1Player.w, top);
+      ctx1.lineTo(left + s1Player.w - 10, top + s1Player.h); ctx1.lineTo(left + 10, top + s1Player.h); ctx1.closePath();
+      ctx1.fillStyle = "rgba(120,53,15,0.8)"; ctx1.fill();
+      ctx1.save(); ctx1.clip();
+      const fillH = (s1Player.h - 4) * (s1DisplayWater / 100);
+      const wt = top + s1Player.h - fillH;
+      const wg = ctx1.createLinearGradient(0, wt, 0, top + s1Player.h);
+      wg.addColorStop(0, "#bae6fd"); wg.addColorStop(1, "#0284c7");
+      ctx1.fillStyle = wg;
+      ctx1.beginPath(); ctx1.moveTo(left - 10, top + s1Player.h + 10);
+      ctx1.lineTo(left - 10, wt + s1Player.slosh * 22);
+      ctx1.quadraticCurveTo(s1Player.x, wt - 4, left + s1Player.w + 10, wt - s1Player.slosh * 22);
+      ctx1.lineTo(left + s1Player.w + 10, top + s1Player.h + 10); ctx1.closePath(); ctx1.fill();
+      ctx1.restore();
+      ctx1.lineWidth = 4; ctx1.strokeStyle = "#d97706"; ctx1.stroke();
+      ctx1.fillStyle = "#f8fafc"; ctx1.font = "900 13px sans-serif"; ctx1.textAlign = "center";
+      ctx1.fillText(`${Math.round(s1Water)}%`, s1Player.x, s1Player.y + 5);
+      ctx1.restore();
+
+      for (let i = s1Particles.length - 1; i >= 0; i--) {
+        const p = s1Particles[i]; p.x += p.vx; p.y += p.vy; p.life -= 0.03;
+        if (p.life <= 0) { s1Particles.splice(i, 1); continue; }
+        ctx1.save(); ctx1.globalAlpha = p.life; ctx1.fillStyle = p.color;
+        ctx1.beginPath(); ctx1.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2); ctx1.fill(); ctx1.restore();
+      }
+      for (let i = s1Floats.length - 1; i >= 0; i--) {
+        const f = s1Floats[i]; f.y -= 1.3; f.life -= 0.024;
+        if (f.life <= 0) { s1Floats.splice(i, 1); continue; }
+        ctx1.save(); ctx1.globalAlpha = f.life; ctx1.fillStyle = f.color; ctx1.font = "bold 17px sans-serif"; ctx1.textAlign = "center";
+        ctx1.fillText(f.text, f.x, f.y); ctx1.restore();
+      }
+      ctx1.restore();
+      requestAnimationFrame(loopStage1);
     }
 
-    function stopVolcano() {
-      if (vTimer) { clearInterval(vTimer); vTimer = null; }
-      vStage.querySelectorAll('.falling-item').forEach(d => d.remove());
+    /* ==================== 3. 關卡 2：冰島板塊重組・2x2 環島拼圖 ==================== */
+    const s2TargetOrder = [0, 1, 2, 3];
+    const s2BgPositions = ["0% 0%", "100% 0%", "0% 100%", "100% 100%"];
+    let s2CurrentIndex = 0;
+    let s2SolvedCount = 0;
+    let s2TotalMoves = 0;
+    let s2TotalScore = 0;
+    let s2BoardOrder = [];
+    let s2SelectedPos = null;
+    let s2CurrentSolved = false;
+    let s2ActiveImageUrl = "";
+    const s2UrlCache = {};
+
+    function resolveLandmarkImage(landmark, callback) {
+      if (s2UrlCache[landmark.id]) {
+        callback(s2UrlCache[landmark.id]);
+        return;
+      }
+      const tester = new Image();
+      tester.onload = () => {
+        s2UrlCache[landmark.id] = landmark.img;
+        callback(landmark.img);
+      };
+      tester.onerror = () => {
+        const uri = svgToDataUri(landmark.svg);
+        s2UrlCache[landmark.id] = uri;
+        callback(uri);
+      };
+      tester.src = landmark.img;
     }
 
-    /* ===== LEVEL 2: TECTONIC PUZZLE ===== */
-    let pIndex = 0, pSolved = 0, pOrder = [], pSelected = null, pLocked = false, l2ModalShown = false;
-
-    function initPuzzleLevel() {
-      pIndex = 0;
-      pSolved = 0;
-      l2ModalShown = false;
-      loadPuzzle(pIndex);
+    function startStage2() {
+      showScreen("screen-stage2");
+      s2CurrentIndex = 0;
+      s2SolvedCount = 0;
+      s2TotalMoves = 0;
+      s2TotalScore = 0;
+      updateS2Hud();
+      loadPuzzleLandmark(0);
     }
 
-    function loadPuzzle(idx) {
-      const p = puzzles[idx];
-      pLocked = false;
-      pSelected = null;
-      pOrder = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
-      if (pOrder.every((v, i) => v === i)) [pOrder[0], pOrder[1]] = [pOrder[1], pOrder[0]];
-
-      document.getElementById('puzzle-title').textContent = `地標 ${idx + 1} / ${puzzles.length}：${p.name}`;
-      document.getElementById('puzzle-progress').textContent = `已拼好：${pSolved} 座（達標需 3 座）`;
-      document.getElementById('trivia-box').style.display = 'none';
-      document.getElementById('l2-next-puzzle').style.display = 'none';
-      document.getElementById('banner').textContent = `關卡 2：點擊任意兩塊板塊交換位置，拼回「${p.name}」！`;
-      renderTiles(p.img);
+    function updateS2Hud() {
+      document.getElementById("s2SolvedCount").textContent = s2SolvedCount;
+      document.getElementById("s2Moves").textContent = s2TotalMoves;
+      document.getElementById("s2Score").textContent = s2TotalScore;
     }
 
-    function renderTiles(imgUrl) {
-      const grid = document.getElementById('puzzle-grid');
-      grid.innerHTML = '';
-      pOrder.forEach((pieceIdx, pos) => {
-        const div = document.createElement('div');
-        div.className = 'tile' + (pSelected === pos ? ' selected' : '');
-        const col = pieceIdx % 2;
-        const row = Math.floor(pieceIdx / 2);
-        div.style.backgroundImage = `url('${imgUrl}')`;
-        div.style.backgroundPosition = `${col * 100}% ${row * 100}%`;
-        div.onclick = () => onTileClick(pos, imgUrl);
-        grid.appendChild(div);
+    function loadPuzzleLandmark(idx) {
+      s2CurrentIndex = idx;
+      s2SelectedPos = null;
+      s2CurrentSolved = false;
+      const lm = LANDMARKS[idx];
+      document.getElementById("s2LandmarkIndex").textContent = `地標 ${idx + 1} / ${LANDMARKS.length}`;
+      document.getElementById("s2LandmarkTitle").textContent = `${lm.zh} (${lm.en})`;
+      document.getElementById("s2NextBtn").classList.add("hidden");
+      document.getElementById("puzzleBoard").classList.remove("solved-board");
+      document.getElementById("s2FactBanner").innerHTML = "🌍 歐亞與北美板塊拉開了冰島風景！點擊任意<strong>兩塊板塊交換位置</strong>，將地標拼回原貌！";
+
+      resolveLandmarkImage(lm, (url) => {
+        s2ActiveImageUrl = url;
+        shuffleCurrentPuzzle();
       });
     }
 
-    function onTileClick(pos, imgUrl) {
-      if (pLocked) return;
-      if (pSelected === null) {
-        pSelected = pos;
-        renderTiles(imgUrl);
-      } else if (pSelected === pos) {
-        pSelected = null;
-        renderTiles(imgUrl);
-      } else {
-        [pOrder[pSelected], pOrder[pos]] = [pOrder[pos], pOrder[pSelected]];
-        pSelected = null;
-        renderTiles(imgUrl);
-        if (pOrder.every((v, i) => v === i)) {
-          pLocked = true;
-          pSolved++;
-          state.score[2] = Math.min(720, state.score[2] + 120);
-          const p = puzzles[pIndex];
-          const tb = document.getElementById('trivia-box');
-          tb.innerHTML = `<strong>✅ 板塊歸位完成！${p.name}</strong><br/>${p.info}`;
-          tb.style.display = 'block';
-          document.getElementById('puzzle-progress').textContent = `已拼好：${pSolved} 座（達標需 3 座）`;
+    function shuffleCurrentPuzzle() {
+      if (s2CurrentSolved) return;
+      s2SelectedPos = null;
+      let arr = [0, 1, 2, 3];
+      do {
+        arr.sort(() => Math.random() - 0.5);
+      } while (arr.every((v, i) => v === s2TargetOrder[i]));
+      s2BoardOrder = arr;
+      renderPuzzleBoard();
+    }
 
-          if (pIndex < puzzles.length - 1) {
-            document.getElementById('l2-next-puzzle').style.display = 'inline-block';
-          }
-          if (pSolved >= 3 && !l2ModalShown) {
-            l2ModalShown = true;
-            state.done[2] = true;
-            setTimeout(() => {
-              showModal(
-                '🧩',
-                '關卡 2 完成！環島地標重組達標',
-                '你已經成功拼好 3 座冰島經典地標！請先返回冰島地圖，接著點擊南方閃爍的【3. 維克鎮】前往極光攝影挑戰。',
-                '返回冰島地圖',
-                goMap
-              );
-            }, 350);
-          }
+    function renderPuzzleBoard() {
+      const board = document.getElementById("puzzleBoard");
+      board.innerHTML = "";
+      s2BoardOrder.forEach((pieceIdx, posIdx) => {
+        const tile = document.createElement("div");
+        tile.className = "puzzle-tile";
+        if (s2CurrentSolved) tile.classList.add("solved-tile");
+        if (s2SelectedPos === posIdx) tile.classList.add("selected");
+        tile.style.backgroundImage = `url("${s2ActiveImageUrl}")`;
+        tile.style.backgroundPosition = s2BgPositions[pieceIdx];
+        tile.addEventListener("click", () => onPuzzleTileClick(posIdx));
+        board.appendChild(tile);
+      });
+    }
+
+    function onPuzzleTileClick(posIdx) {
+      if (s2CurrentSolved) return;
+      playTone(420, 0.08, "triangle", 0.07, 560);
+
+      if (s2SelectedPos === null) {
+        s2SelectedPos = posIdx;
+        renderPuzzleBoard();
+        return;
+      }
+      if (s2SelectedPos === posIdx) {
+        s2SelectedPos = null;
+        renderPuzzleBoard();
+        return;
+      }
+
+      // 交換兩塊板塊
+      const tmp = s2BoardOrder[s2SelectedPos];
+      s2BoardOrder[s2SelectedPos] = s2BoardOrder[posIdx];
+      s2BoardOrder[posIdx] = tmp;
+      s2SelectedPos = null;
+      s2TotalMoves++;
+      updateS2Hud();
+      renderPuzzleBoard();
+
+      // 檢查是否拼圖完成
+      if (s2BoardOrder.every((v, i) => v === s2TargetOrder[i])) {
+        s2CurrentSolved = true;
+        s2SolvedCount++;
+        const bonus = 140;
+        s2TotalScore += bonus;
+        state.scores[1] = Math.max(state.scores[1], s2TotalScore);
+        updateS2Hud();
+        playTone(587, 0.16, "sine", 0.1);
+        setTimeout(() => playTone(880, 0.25, "sine", 0.1), 100);
+
+        const lm = LANDMARKS[s2CurrentIndex];
+        document.getElementById("puzzleBoard").classList.add("solved-board");
+        renderPuzzleBoard();
+        document.getElementById("s2FactBanner").innerHTML = `✨ 板塊重組完成！（+${bonus} 能量）<strong>${lm.zh}：</strong>${lm.fact}`;
+
+        if (s2CurrentIndex < LANDMARKS.length - 1) {
+          document.getElementById("s2NextBtn").classList.remove("hidden");
+        }
+
+        if (s2SolvedCount === 3) {
+          setTimeout(() => showStageWin(2, "🧩 冰・亞庫來利 板塊重組達標！", s2TotalScore, "💎"), 550);
+        } else if (s2SolvedCount === LANDMARKS.length) {
+          setTimeout(() => showStageWin(2, "👑 6 大冰島地標全數拼合完成！", s2TotalScore, "🏆"), 550);
         }
       }
     }
 
-    function nextPuzzle() {
-      pIndex = (pIndex + 1) % puzzles.length;
-      loadPuzzle(pIndex);
+    function nextPuzzleLandmark() {
+      if (s2CurrentIndex < LANDMARKS.length - 1) {
+        loadPuzzleLandmark(s2CurrentIndex + 1);
+      }
     }
 
-    /* ===== LEVEL 3: AURORA CAMERA VIEWFINDER ===== */
-    let aTimer = null, aPct = 0, aDir = 1, aCount = 0;
+    /* ==================== 4. 關卡 3：維克鎮 100% 極光攝影師 ==================== */
+    const c3 = document.getElementById("canvasStage3");
+    const ctx3 = c3.getContext("2d");
+    const W3 = c3.width, H3 = c3.height;
+    let s3Running = false, s3Time = 0, s3PerfectPhotos = 0, s3SessionScore = 0;
+    let s3Viewfinder = { x: W3 / 2, y: 150, w: 192, h: 122 };
+    let s3CurrentMeter = 0;
 
-    function startAurora() {
-      aPct = 20; aDir = 1; aCount = 0;
-      document.getElementById('aurora-count').textContent = '0';
-      document.getElementById('banner').textContent = '關卡 3：盯緊極光觀景窗，抓住 100% 強度的瞬間按下快門！';
+    const s3Stars = Array.from({ length: 110 }, () => ({
+      x: Math.random() * W3, y: Math.random() * (H3 * 0.65),
+      r: Math.random() * 1.6 + 0.4, tw: Math.random() * Math.PI * 2
+    }));
 
-      aTimer = setInterval(() => {
-        aPct += aDir * 3.5;
-        if (aPct >= 100) { aPct = 100; aDir = -1; }
-        if (aPct <= 10) { aPct = 10; aDir = 1; }
-        const ratio = (aPct / 100).toFixed(2);
-        document.getElementById('aurora-pct').textContent = Math.round(aPct);
-        document.getElementById('meter-fill').style.width = aPct + '%';
-        document.getElementById('aurora-r1').style.opacity = ratio;
-        document.getElementById('aurora-r2').style.opacity = (aPct / 115).toFixed(2);
-      }, 60);
+    function moveViewfinder(clientX, clientY) {
+      const rect = c3.getBoundingClientRect();
+      const px = (clientX - rect.left) * (W3 / rect.width);
+      const py = (clientY - rect.top) * (H3 / rect.height);
+      s3Viewfinder.x = Math.max(s3Viewfinder.w / 2 + 8, Math.min(W3 - s3Viewfinder.w / 2 - 8, px));
+      s3Viewfinder.y = Math.max(s3Viewfinder.h / 2 + 8, Math.min(H3 - 92, py));
+    }
+    c3.addEventListener("mousemove", e => moveViewfinder(e.clientX, e.clientY));
+    c3.addEventListener("touchmove", e => { e.preventDefault(); moveViewfinder(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+    c3.addEventListener("click", () => { if (s3Running) takeAuroraPhoto(); });
+
+    window.addEventListener("keydown", e => {
+      if (s1Running) {
+        if (e.key === "1") buyUpgrade("wide");
+        if (e.key === "2") buyUpgrade("magnet");
+        if (e.key === "3") buyUpgrade("shield");
+      }
+      if (e.code === "Space" && s3Running) {
+        e.preventDefault();
+        takeAuroraPhoto();
+      }
+    });
+
+    function startStage3() {
+      showScreen("screen-stage3");
+      s3Time = 0; s3PerfectPhotos = 0; s3SessionScore = 0;
+      document.getElementById("s3PerfectCount").textContent = "0";
+      document.getElementById("s3FeedbackBanner").innerHTML = "⚠️ 嚴格過關條件：必須抓準 <strong>100% 光源爆發</strong> 瞬間按下快門，拍滿 3 張才算通關！";
+      document.getElementById("photoStrip").innerHTML = `<span class="text-xs sm:text-sm text-sky-200/65 mx-auto text-center">拍下 3 張「100% 光源」滿分極光照片即可解鎖東部埃伊爾斯塔濟未來之城！</span>`;
+      s3Running = true;
+      requestAnimationFrame(loopStage3);
     }
 
-    function stopAurora() {
-      if (aTimer) { clearInterval(aTimer); aTimer = null; }
+    function getAuroraState(t) {
+      const centerX = W3 / 2 + Math.sin(t * 0.52) * 225 + Math.cos(t * 0.25) * 48;
+      const brightness = 0.28 + 0.72 * Math.pow((Math.sin(t * 0.96) + 1) / 2, 1.2);
+      return { centerX, brightness };
+    }
+
+    function drawAuroraBands(ctx, t, centerX, brightness, horizonY, isReflection) {
+      const layers = [
+        { offset: -74, width: 185, c1: "rgba(94,234,212,", c2: "rgba(56,189,248,", h: isReflection ? 75 : 210, amp: 18, spd: 1.4 },
+        { offset: 0,   width: 215, c1: "rgba(52,211,153,", c2: "rgba(167,139,250,", h: isReflection ? 88 : 235, amp: 24, spd: 1.85 },
+        { offset: 72,  width: 155, c1: "rgba(167,139,250,", c2: "rgba(232,121,249,", h: isReflection ? 65 : 175, amp: 15, spd: 2.2 }
+      ];
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (const L of layers) {
+        const lx = centerX + L.offset;
+        for (let x = lx - L.width / 2; x <= lx + L.width / 2; x += 10) {
+          const d = Math.abs(x - lx) / (L.width / 2);
+          const alpha = Math.max(0, (1 - d * d) * brightness * (isReflection ? 0.34 : 0.62));
+          const wave = Math.sin(x * 0.022 + t * L.spd) * L.amp + Math.cos(x * 0.04 - t) * 10;
+          if (!isReflection) {
+            const wy = 235 + wave;
+            const cg = ctx.createLinearGradient(x, wy, x, wy - L.h);
+            cg.addColorStop(0, `${L.c1}${alpha})`);
+            cg.addColorStop(0.55, `${L.c2}${alpha * 0.65})`);
+            cg.addColorStop(1, `${L.c2}0)`);
+            ctx.fillStyle = cg; ctx.fillRect(x, wy - L.h, 11.5, L.h);
+          } else {
+            const wy = horizonY + 4;
+            const cg = ctx.createLinearGradient(x, wy, x, wy + L.h);
+            cg.addColorStop(0, `${L.c1}${alpha})`);
+            cg.addColorStop(1, `${L.c2}0)`);
+            ctx.fillStyle = cg; ctx.fillRect(x, wy, 11.5, L.h);
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function renderAuroraScene(ctx, t, showViewfinder = true) {
+      const { centerX, brightness } = getAuroraState(t);
+      const horizonY = 308;
+
+      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+      sky.addColorStop(0, "#020612"); sky.addColorStop(0.65, "#081b33"); sky.addColorStop(1, "#0e2a45");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W3, horizonY);
+
+      for (const s of s3Stars) {
+        const a = 0.35 + 0.65 * Math.sin(t * 2 + s.tw);
+        ctx.fillStyle = `rgba(240,249,255,${a})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawAuroraBands(ctx, t, centerX, brightness, horizonY, false);
+
+      ctx.fillStyle = "#0b192c";
+      ctx.beginPath(); ctx.moveTo(0, horizonY);
+      ctx.lineTo(75, 255); ctx.lineTo(145, 272); ctx.lineTo(240, 232); ctx.lineTo(340, 275);
+      ctx.lineTo(490, 240); ctx.lineTo(595, 268); ctx.lineTo(685, 224); ctx.lineTo(765, 256);
+      ctx.lineTo(W3, 244); ctx.lineTo(W3, horizonY); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = "#060e1a";
+      ctx.beginPath(); ctx.moveTo(135, horizonY); ctx.lineTo(205, 242); ctx.lineTo(256, 178);
+      ctx.lineTo(304, 212); ctx.lineTo(380, horizonY); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(186,230,253,0.2)";
+      ctx.beginPath(); ctx.moveTo(256, 178); ctx.lineTo(234, 206); ctx.lineTo(256, 200); ctx.lineTo(274, 212); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = "#050b14";
+      ctx.fillRect(548, horizonY - 26, 36, 26);
+      ctx.beginPath(); ctx.moveTo(544, horizonY - 26); ctx.lineTo(566, horizonY - 46); ctx.lineTo(588, horizonY - 26); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(562, horizonY - 46); ctx.lineTo(566, horizonY - 66); ctx.lineTo(570, horizonY - 46); ctx.closePath(); ctx.fill();
+      ctx.save();
+      ctx.fillStyle = "#fde047"; ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12;
+      ctx.fillRect(558, horizonY - 16, 5, 9); ctx.fillRect(569, horizonY - 16, 5, 9);
+      ctx.restore();
+
+      const lake = ctx.createLinearGradient(0, horizonY, 0, H3);
+      lake.addColorStop(0, "#051426"); lake.addColorStop(1, "#020813");
+      ctx.fillStyle = lake; ctx.fillRect(0, horizonY, W3, H3 - horizonY);
+      drawAuroraBands(ctx, t, centerX, brightness, horizonY, true);
+
+      ctx.fillStyle = "#030710";
+      ctx.beginPath(); ctx.moveTo(0, H3); ctx.lineTo(0, horizonY + 58); ctx.lineTo(64, horizonY + 46);
+      ctx.lineTo(132, horizonY + 72); ctx.lineTo(225, H3); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W3, H3); ctx.lineTo(W3, horizonY + 42); ctx.lineTo(W3 - 78, horizonY + 34);
+      ctx.lineTo(W3 - 155, horizonY + 68); ctx.lineTo(W3 - 260, H3); ctx.closePath(); ctx.fill();
+
+      const dx = Math.abs(s3Viewfinder.x - centerX);
+      const framingScore = Math.max(0, 1 - dx / 260);
+      const raw = (framingScore * 0.52 + brightness * 0.48) * 116;
+      s3CurrentMeter = Math.round(Math.min(100, raw));
+
+      const meterFill = document.getElementById("s3MeterFill");
+      const meterText = document.getElementById("s3MeterText");
+      meterFill.style.width = `${s3CurrentMeter}%`;
+      meterText.textContent = `${s3CurrentMeter}%`;
+
+      const isPerfect = s3CurrentMeter >= 100;
+      meterFill.className = isPerfect
+        ? "h-full w-0 bg-gradient-to-r from-amber-300 via-teal-300 to-emerald-300 rounded-full shadow-[0_0_16px_rgba(253,230,138,0.9)]"
+        : "h-full w-0 bg-gradient-to-r from-sky-400 via-teal-300 to-purple-400 rounded-full";
+      document.getElementById("s3PhaseLabel").textContent = isPerfect
+        ? "🔥 100% 爆發中！快按快門！"
+        : brightness > 0.65 ? "✨ 亮度上升中" : "🌙 醞釀中";
+
+      if (showViewfinder) {
+        const vx = s3Viewfinder.x - s3Viewfinder.w / 2;
+        const vy = s3Viewfinder.y - s3Viewfinder.h / 2;
+        ctx.save();
+        ctx.strokeStyle = isPerfect ? "#fde68a" : "rgba(255,255,255,0.85)";
+        ctx.lineWidth = isPerfect ? 4 : 2.6;
+        if (isPerfect) { ctx.shadowColor = "#fde68a"; ctx.shadowBlur = 16; }
+        const cLen = 22;
+        ctx.beginPath();
+        ctx.moveTo(vx, vy + cLen); ctx.lineTo(vx, vy); ctx.lineTo(vx + cLen, vy);
+        ctx.moveTo(vx + s3Viewfinder.w - cLen, vy); ctx.lineTo(vx + s3Viewfinder.w, vy); ctx.lineTo(vx + s3Viewfinder.w, vy + cLen);
+        ctx.moveTo(vx, vy + s3Viewfinder.h - cLen); ctx.lineTo(vx, vy + s3Viewfinder.h); ctx.lineTo(vx + cLen, vy + s3Viewfinder.h);
+        ctx.moveTo(vx + s3Viewfinder.w - cLen, vy + s3Viewfinder.h); ctx.lineTo(vx + s3Viewfinder.w, vy + s3Viewfinder.h); ctx.lineTo(vx + s3Viewfinder.w, vy + s3Viewfinder.h - cLen);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     function takeAuroraPhoto() {
-      const flash = document.getElementById('shutter-flash');
-      flash.style.opacity = '0.85';
-      setTimeout(() => { flash.style.opacity = '0'; }, 140);
-
-      if (aPct >= 95) {
-        aCount++;
-        state.score[3] = Math.min(820, Math.max(state.score[3], aCount * 270));
-        document.getElementById('aurora-count').textContent = Math.min(aCount, 3);
-        if (aCount >= 3) {
-          stopAurora();
-          state.done[3] = true;
-          state.score[3] = 820;
-          setTimeout(() => {
-            showModal(
-              '🌌',
-              '關卡 3 完成！完美極光三連拍',
-              '你已成功捕捉 3 張 100% 強度的極光畫面！請先返回冰島地圖，東部重鎮【4. 埃伊爾斯塔濟未來之城】已經解鎖，點擊它即可開啟最終結算。',
-              '返回冰島地圖',
-              goMap
-            );
-          }, 250);
-        }
-      } else {
-        document.getElementById('banner').textContent = `可惜差一點（目前 ${Math.round(aPct)}%），等強度衝上 100% 再按下快門！`;
-      }
-    }
-
-    /* ===== FINAL CITY ===== */
-    function openFinal() {
-      stopVolcano();
-      stopAurora();
-      showScreen('screen-final');
-      const total = state.score[1] + state.score[2] + state.score[3];
-      const pct = Math.min(100, Math.round((total / 2200) * 100));
-      document.getElementById('f-s1').textContent = state.score[1];
-      document.getElementById('f-s2').textContent = state.score[2];
-      document.getElementById('f-s3').textContent = state.score[3];
-      document.getElementById('f-total').textContent = `${total} / 2200`;
-      document.getElementById('final-badge').textContent = `顯影進度：${pct}%`;
-      document.getElementById('banner').textContent = `🏙️ 恭喜完成冰島三部曲！你的埃伊爾斯塔濟永續未來之城顯影進度為 ${pct}%！`;
-      setTimeout(() => {
-        document.getElementById('final-mask').style.width = `${100 - pct}%`;
-      }, 150);
-    }
-
-    updateMapUI();
-  </script>
-</body>
-</html>
+      if (!s3Running) return;
+      playTone(900, 0.05, "square", 0.08, 220);
+      const flash = document.getElementById("shutterFlash");
+      flash.classList.remove("flash
