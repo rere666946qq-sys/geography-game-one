@@ -148,4 +148,599 @@
       margin-top: 16px;
     }
     .stat-box {
-      background: rgba(11, 1
+      background: rgba(11, 19, 32, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-title { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--gold); }
+
+    /* SHARED BUTTONS */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1e334d;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #f6c453, #f59e0b);
+      color: #0b1320;
+      border: none;
+    }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* LEVEL 1: VOLCANO */
+    .volcano-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #1b1210;
+      touch-action: none;
+    }
+    .volcano-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .drop {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50% 50% 50% 0;
+      transform: translate(-50%, -50%) rotate(135deg);
+      background: radial-gradient(circle at 30% 30%, #bae6fd, #0ea5e9);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      pointer-events: none;
+    }
+    .basin {
+      position: absolute;
+      bottom: 14px;
+      width: 110px;
+      height: 36px;
+      transform: translateX(-50%);
+      border-radius: 8px 8px 22px 22px;
+      border: 3px solid #e2e8f0;
+      background: linear-gradient(to top, #0ea5e9 0%, #0ea5e9 var(--fill, 0%), rgba(15, 23, 42, 0.7) var(--fill, 0%));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    /* LEVEL 2: TECTONIC PUZZLE */
+    .puzzle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .puzzle-grid {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 6px;
+      background: #0b1320;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .tile {
+      border-radius: 8px;
+      background-repeat: no-repeat;
+      background-size: 200% 200%;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .tile.selected {
+      border-color: var(--gold);
+      transform: scale(0.96);
+      box-shadow: 0 0 16px rgba(246, 196, 83, 0.7);
+    }
+    .trivia-box {
+      max-width: 560px;
+      margin: 12px auto 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* LEVEL 3: AURORA */
+    .aurora-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 80%, #102a43 0%, #050a14 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .aurora-wave {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(52,211,153,0), rgba(52,211,153,0.75), rgba(56,189,248,0.6), rgba(167,139,250,0.45), rgba(52,211,153,0));
+      filter: blur(28px);
+      opacity: 0.2;
+      transition: opacity 0.12s linear, transform 0.2s ease;
+    }
+    .meter-wrap {
+      max-width: 480px;
+      margin: 12px auto;
+      background: #0b1320;
+      border-radius: 999px;
+      height: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #fde047);
+      transition: width 0.08s linear;
+    }
+
+    /* FINAL CITY */
+    .final-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1320;
+    }
+    .final-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .final-mask {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 19, 32, 0.92);
+      border-left: 3px solid var(--gold);
+      transition: width 1.4s ease;
+    }
+    .final-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(11, 19, 32, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="badge">TECTONIC PUZZLE EDITION</div>
+      <h1>冰島三部曲：火・冰・光探索之旅</h1>
+      <p class="subtitle">依序點擊地圖上的冰島三大城市，完成火・冰・光挑戰，解鎖東部重鎮「埃伊爾斯塔濟」未來之城！</p>
+    </header>
+
+    <div class="banner" id="banner">請點擊閃爍的【關卡 1：雷克雅維克 — 法格拉達爾斯火山】接滿 3 盆溫泉水！</div>
+
+    <!-- MAP SCREEN -->
+    <section id="screen-map" class="screen active">
+      <div class="map-wrap">
+        <img src="images/iceland-satellite.JPEG" alt="冰島地圖" class="map-img" onerror="this.style.opacity='0.2'" />
+        <button class="node pulse" id="node-1" style="left:25%; top:72%;" onclick="openLevel(1)">
+          <span class="node-dot">🔥</span>
+          <span class="node-label">1. 雷克雅維克</span>
+        </button>
+        <button class="node" id="node-2" style="left:57%; top:27%;" onclick="openLevel(2)" disabled>
+          <span class="node-dot">🧩</span>
+          <span class="node-label">2. 亞庫來利</span>
+        </button>
+        <button class="node" id="node-3" style="left:50%; top:88%;" onclick="openLevel(3)" disabled>
+          <span class="node-dot">🌌</span>
+          <span class="node-label">3. 維克鎮</span>
+        </button>
+        <button class="node city" id="node-4" style="left:82%; top:45%; display:none;" onclick="openFinal()">
+          <span class="node-dot">🏙️</span>
+          <span class="node-label">4. 埃伊爾斯塔濟未來之城</span>
+        </button>
+      </div>
+
+      <div class="status-bar">
+        <div class="stat-box">
+          <div class="stat-title">探索進度</div>
+          <div class="stat-val" id="stat-progress">0 / 3 (0%)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">累積總能量（滿分 2,200）</div>
+          <div class="stat-val" id="stat-score">0 / 2200</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">各關分數</div>
+          <div class="stat-val" style="font-size:14px;" id="stat-detail">火 0 ｜ 冰 0 ｜ 光 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 1: VOLCANO -->
+    <section id="screen-l1" class="screen">
+      <div class="volcano-stage" id="volcano-stage">
+        <img src="images/fagradalsfjall.JPEG" alt="法格拉達爾斯火山" />
+        <div class="basin" id="basin" style="left:50%; --fill:0%;">0%</div>
+      </div>
+      <p style="text-align:center; color:var(--muted); font-size:13px; margin:10px 0 0;">
+        用手指／滑鼠左右移動水盆，從火山口（42%, 48%）接滿 <strong>3 盆溫泉水</strong> 即可過關！
+      </p>
+      <div class="btn-row">
+        <button class="btn" onclick="goMap()">返回冰島地圖</button>
+        <button class="btn primary" id="l1-next" style="display:none;" onclick="openLevel(2)">繼續遊戲</button>
+      </div>
+    </section>
+
+    <!-- LEVEL 2: TECTONIC PUZZLE -->
+    <section id="screen-l2" class="screen">
+      <div class="puzzle-header">
+        <strong id="puzzle-title" style="color:var(--ice);">地標 1 / 6</strong>
+        <span id="puzzle-progress" style="font-size:13px; color:var(--muted);">已拼好：0 座（達標需 3 座）</span>
+      </div>
+      <div class="puzzle-grid" id="puzzle-grid"></div>
+      <div class="trivia-box" id="trivia-box"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="goMap()">返回冰島地圖</button>
+        <button class="btn primary" id="l2-next-puzzle" style="display:none;" onclick="nextPuzzle()">拼下一座地標</button>
+        <button class="btn primary" id="l2-continue" style="display:none;" onclick="openLevel(3)">繼續遊戲（前往極光）</button>
+      </div>
+    </section>
+
+    <!-- LEVEL 3: AURORA -->
+    <section id="screen-l3" class="screen">
+      <div class="aurora-stage">
+        <div class="aurora-wave" id="aurora-wave"></div>
+        <div style="position:relative; z-index:2; text-align:center; padding:16px;">
+          <div style="font-size:18px; font-weight:800; margin-bottom:6px;">極光強度：<span id="aurora-pct">0</span>%</div>
+          <div style="font-size:13px; color:#cbd5e1;">當強度衝上 <strong>100%</strong> 的瞬間按下快門，拍滿 <strong>3 張</strong> 完美極光照片！</div>
+          <div style="margin-top:10px; font-size:14px; color:var(--aurora); font-weight:700;">已成功拍攝：<span id="aurora-count">0</span> / 3 張</div>
+        </div>
+      </div>
+      <div class="meter-wrap"><div class="meter-fill" id="meter-fill"></div></div>
+      <div class="btn-row">
+        <button class="btn" onclick="goMap()">返回冰島地圖</button>
+        <button class="btn primary" onclick="takeAuroraPhoto()">📸 按下快門</button>
+        <button class="btn primary" id="l3-continue" style="display:none;" onclick="openFinal()">前往埃伊爾斯塔濟未來之城</button>
+      </div>
+    </section>
+
+    <!-- FINAL CITY -->
+    <section id="screen-final" class="screen">
+      <div class="final-stage">
+        <img src="images/iceland-city-final.JPEG" alt="雷克雅維克港灣剪影" class="final-img" />
+        <div class="final-mask" id="final-mask" style="width:100%;"></div>
+        <div class="final-badge" id="final-badge">顯影進度：0%</div>
+      </div>
+      <div class="status-bar">
+        <div class="stat-box"><div class="stat-title">關卡 1（火）</div><div class="stat-val" id="f-s1">0</div></div>
+        <div class="stat-box"><div class="stat-title">關卡 2（冰）</div><div class="stat-val" id="f-s2">0</div></div>
+        <div class="stat-box"><div class="stat-title">關卡 3（光）</div><div class="stat-val" id="f-s3">0</div></div>
+        <div class="stat-box"><div class="stat-title">總能量</div><div class="stat-val" id="f-total">0 / 2200</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="goMap()">返回冰島地圖</button>
+        <button class="btn primary" onclick="location.reload()">重新開始探索</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      done: { 1: false, 2: false, 3: false },
+      score: { 1: 0, 2: 0, 3: 0 }
+    };
+
+    const puzzles = [
+      { name: "哈爾格林姆大教堂", img: "images/hallgrimskirkja.JPEG", info: "雷克雅維克最著名的地標，外觀靈感來自冰島的玄武岩柱狀節理。" },
+      { name: "教堂山（草帽山）", img: "images/kirkjufell.JPEG", info: "位於斯奈山半島，是冰島最常被拍攝的夢幻山峰與瀑布組合。" },
+      { name: "藍湖溫泉", img: "images/blue-lagoon.JPEG", info: "富含矽土與礦物質的乳藍色地熱溫泉，是冰島最具代表性的療癒景點。" },
+      { name: "瓦特納冰川", img: "images/vatnajokull.JPEG", info: "歐洲體積最大的冰川，覆蓋冰島約 8% 的國土面積。" },
+      { name: "史托克間歇泉", img: "images/strokkur.JPEG", info: "位於金圈地熱區，大約每 5 至 10 分鐘就會噴發一次熱水柱。" },
+      { name: "斯科加瀑布", img: "images/skogafoss.JPEG", info: "冰島南岸壯麗的寬幅瀑布，晴天時水霧中常能看見雙層彩虹。" }
+    ];
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function updateMapUI() {
+      const doneCount = [1,2,3].filter(k => state.done[k]).length;
+      const total = state.score[1] + state.score[2] + state.score[3];
+      document.getElementById('stat-progress').textContent = `${doneCount} / 3 (${Math.round(doneCount/3*100)}%)`;
+      document.getElementById('stat-score').textContent = `${total} / 2200`;
+      document.getElementById('stat-detail').textContent = `火 ${state.score[1]} ｜ 冰 ${state.score[2]} ｜ 光 ${state.score[3]}`;
+
+      const n1 = document.getElementById('node-1');
+      const n2 = document.getElementById('node-2');
+      const n3 = document.getElementById('node-3');
+      const n4 = document.getElementById('node-4');
+
+      n1.classList.toggle('done', state.done[1]);
+      n1.classList.toggle('pulse', !state.done[1]);
+
+      n2.disabled = !state.done[1];
+      n2.classList.toggle('done', state.done[2]);
+      n2.classList.toggle('pulse', state.done[1] && !state.done[2]);
+
+      n3.disabled = !state.done[2];
+      n3.classList.toggle('done', state.done[3]);
+      n3.classList.toggle('pulse', state.done[2] && !state.done[3]);
+
+      if (doneCount === 3) {
+        n4.style.display = 'flex';
+        n4.classList.add('pulse');
+        document.getElementById('banner').textContent = '🎉 三關全破！請點擊東部閃耀的新點位【4. 埃伊爾斯塔濟未來之城】開啟繪本剪影顯影結算！';
+      } else if (!state.done[1]) {
+        document.getElementById('banner').textContent = '請點擊閃爍的【關卡 1：雷克雅維克 — 法格拉達爾斯火山】接滿 3 盆溫泉水！';
+      } else if (!state.done[2]) {
+        document.getElementById('banner').textContent = '請前往【關卡 2：亞庫來利 — 板塊重組環島拼圖】完成 3 座地標！';
+      } else {
+        document.getElementById('banner').textContent = '請前往【關卡 3：維克鎮 — 極光攝影師】拍下 3 張 100% 極光照片！';
+      }
+    }
+
+    function goMap() {
+      stopVolcano();
+      stopAurora();
+      showScreen('screen-map');
+      updateMapUI();
+    }
+
+    function openLevel(n) {
+      stopVolcano();
+      stopAurora();
+      if (n === 1) {
+        showScreen('screen-l1');
+        startVolcano();
+      } else if (n === 2) {
+        showScreen('screen-l2');
+        initPuzzleLevel();
+      } else if (n === 3) {
+        showScreen('screen-l3');
+        startAurora();
+      }
+    }
+
+    /* ===== LEVEL 1: VOLCANO ===== */
+    let vTimer = null, vFill = 0, vBasins = 0, vBasinX = 50;
+    const vStage = document.getElementById('volcano-stage');
+    const basinEl = document.getElementById('basin');
+
+    function moveBasin(clientX) {
+      const rect = vStage.getBoundingClientRect();
+      vBasinX = Math.max(10, Math.min(90, ((clientX - rect.left) / rect.width) * 100));
+      basinEl.style.left = vBasinX + '%';
+    }
+    vStage.addEventListener('pointermove', e => moveBasin(e.clientX));
+    vStage.addEventListener('pointerdown', e => moveBasin(e.clientX));
+
+    function startVolcano() {
+      vFill = 0; vBasins = 0;
+      document.getElementById('l1-next').style.display = state.done[1] ? 'inline-block' : 'none';
+      basinEl.style.setProperty('--fill', '0%');
+      basinEl.textContent = '0% (0/3)';
+      document.getElementById('banner').textContent = '關卡 1：從火山口（42%, 48%）接滿 3 盆溫泉水！';
+
+      vTimer = setInterval(() => {
+        const drop = document.createElement('div');
+        drop.className = 'drop';
+        let x = 42 + (Math.random() * 24 - 12);
+        let y = 48;
+        drop.style.left = x + '%';
+        drop.style.top = y + '%';
+        vStage.appendChild(drop);
+
+        const fall = setInterval(() => {
+          y += 4;
+          drop.style.top = y + '%';
+          if (y >= 84 && Math.abs(x - vBasinX) < 11) {
+            vFill += 25;
+            if (vFill >= 100) {
+              vFill = 0;
+              vBasins++;
+              state.score[1] = Math.min(700, Math.max(state.score[1], vBasins * 220));
+              if (vBasins >= 3) {
+                state.done[1] = true;
+                state.score[1] = Math.max(state.score[1], 660);
+                document.getElementById('l1-next').style.display = 'inline-block';
+                document.getElementById('banner').textContent = '🔥 恭喜接滿 3 盆溫泉水！可點擊「繼續遊戲」或返回地圖！';
+              }
+            }
+            basinEl.style.setProperty('--fill', vFill + '%');
+            basinEl.textContent = `${vFill}% (${Math.min(vBasins,3)}/3)`;
+            clearInterval(fall);
+            drop.remove();
+          } else if (y > 105) {
+            clearInterval(fall);
+            drop.remove();
+          }
+        }, 45);
+      }, 600);
+    }
+    function stopVolcano() {
+      if (vTimer) { clearInterval(vTimer); vTimer = null; }
+      vStage.querySelectorAll('.drop').forEach(d => d.remove());
+    }
+
+    /* ===== LEVEL 2: TECTONIC PUZZLE ===== */
+    let pIndex = 0, pSolved = 0, pOrder = [], pSelected = null, pLocked = false;
+
+    function initPuzzleLevel() {
+      pIndex = 0;
+      pSolved = 0;
+      document.getElementById('l2-continue').style.display = state.done[2] ? 'inline-block' : 'none';
+      loadPuzzle(pIndex);
+    }
+
+    function loadPuzzle(idx) {
+      const p = puzzles[idx];
+      pLocked = false;
+      pSelected = null;
+      pOrder = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+      if (pOrder.every((v, i) => v === i)) [pOrder[0], pOrder[1]] = [pOrder[1], pOrder[0]];
+
+      document.getElementById('puzzle-title').textContent = `地標 ${idx + 1} / ${puzzles.length}：${p.name}`;
+      document.getElementById('puzzle-progress').textContent = `已拼好：${pSolved} 座（達標需 3 座）`;
+      document.getElementById('trivia-box').style.display = 'none';
+      document.getElementById('l2-next-puzzle').style.display = 'none';
+      document.getElementById('banner').textContent = `關卡 2：點擊任意兩塊板塊交換位置，拼回「${p.name}」！`;
+      renderTiles(p.img);
+    }
+
+    function renderTiles(imgUrl) {
+      const grid = document.getElementById('puzzle-grid');
+      grid.innerHTML = '';
+      pOrder.forEach((pieceIdx, pos) => {
+        const div = document.createElement('div');
+        div.className = 'tile' + (pSelected === pos ? ' selected' : '');
+        const col = pieceIdx % 2;
+        const row = Math.floor(pieceIdx / 2);
+        div.style.backgroundImage = `url('${imgUrl}')`;
+        div.style.backgroundPosition = `${col * 100}% ${row * 100}%`;
+        div.onclick = () => onTileClick(pos, imgUrl);
+        grid.appendChild(div);
+      });
+    }
+
+    function onTileClick(pos, imgUrl) {
+      if (pLocked) return;
+      if (pSelected === null) {
+        pSelected = pos;
+        renderTiles(imgUrl);
+      } else if (pSelected === pos) {
+        pSelected = null;
+        renderTiles(imgUrl);
+      } else {
+        [pOrder[pSelected], pOrder[pos]] = [pOrder[pos], pOrder[pSelected]];
+        pSelected = null;
+        renderTiles(imgUrl);
+        if (pOrder.every((v, i) => v === i)) {
+          pLocked = true;
+          pSolved++;
+          state.score[2] = Math.min(720, state.score[2] + 120);
+          const p = puzzles[pIndex];
+          const tb = document.getElementById('trivia-box');
+          tb.innerHTML = `<strong>✅ 板塊歸位完成！${p.name}</strong><br/>${p.info}`;
+          tb.style.display = 'block';
+          document.getElementById('puzzle-progress').textContent = `已拼好：${pSolved} 座（達標需 3 座）`;
+
+          if (pSolved >= 3) {
+            state.done[2] = true;
+            document.getElementById('l2-continue').style.display = 'inline-block';
+          }
+          if (pIndex < puzzles.length - 1) {
+            document.getElementById('l2-next-puzzle').style.display = 'inline-block';
+          }
+        }
+      }
+    }
+
+    function nextPuzzle() {
+      pIndex = (pIndex + 1) % puzzles.length;
+      loadPuzzle(pIndex);
+    }
+
+    /* ===== LEVEL 3: AURORA ===== */
+    let aTimer = null, aPct = 0, aDir = 1, aCount = 0;
+
+    function startAurora() {
+      aPct = 20; aDir = 1; aCount = 0;
+      document.getElementById('aurora-count').textContent = '0';
+      document.getElementById('l3-continue').style.display = state.done[3] ? 'inline-block' : 'none';
+      document.getElementById('banner').textContent = '關卡 3：抓住極光強度 100% 的瞬間按下快門，拍滿 3 張！';
+
+      aTimer = setInterval(() => {
+        aPct += aDir * 3.5;
+        if (aPct >= 100) { aPct = 100; aDir = -1; }
+        if (aPct <= 10) { aPct = 10; aDir = 1; }
+        document.getElementById('aurora-pct').textContent = Math.round(aPct);
+        document.getElementById('meter-fill').style.width = aPct + '%';
+        document.getElementById('aurora-wave').style.opacity = (aPct / 100).toFixed(2);
+      }, 60);
+    }
+
+    function stopAurora() {
+      if (aTimer) { clearInterval(aTimer); aTimer = null; }
+    }
+
+    function takeAuroraPhoto() {
+      if (aPct >= 95) {
+        aCount++;
+        state.score[3] = Math.min(820, Math.max(state.score[3], aCount * 270));
+        document.getElementById('aurora-count').textContent = Math.min(aCount, 3);
+        if (aCount >= 3) {
+          state.done[3] = true;
+          state.score[3] = 820;
+          document.getElementById('l3-continue').style.display = 'inline-block';
+          document.getElementById('banner').textContent = '🌌 成功拍滿 3 張 100% 極光照片！快前往【埃伊爾斯塔濟未來之城】結算吧！';
+        }
+      } else {
+        document.getElementById('banner').textContent = `可惜差一點（目前 ${Math.round(aPct)}%），等衝到 100% 再按下快門！`;
+      }
+    }
+
+    /* ===== FINAL CITY ===== */
+    function openFinal() {
+      stopVolcano();
+      stopAurora();
+      showScreen('screen-final');
+      const total = state.score[1] + state.score[2] + state.score[3];
+      const pct = Math.min(100, Math.round((total / 2200) * 100));
+      document.getElementById('f-s1').textContent = state.score[1];
+      document.getElementById('f-s2').textContent = state.score[2];
+      document.getElementById('f-s3').textContent = state.score[3];
+      document.getElementById('f-total').textContent = `${total} / 2200`;
+      document.getElementById('final-badge').textContent = `顯影進度：${pct}%`;
+      document.getElementById('banner').textContent = `🏙️ 恭喜完成冰島三部曲！你的埃伊爾斯塔濟永續未來之城顯影進度為 ${pct}%！`;
+      setTimeout(() => {
+        document.getElementById('final-mask').style.width = `${100 - pct}%`;
+      }, 150);
+    }
+
+    updateMapUI();
+  </script>
+</body>
+</html>
