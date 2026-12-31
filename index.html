@@ -1448,4 +1448,120 @@
       if (!s3Running) return;
       playTone(900, 0.05, "square", 0.08, 220);
       const flash = document.getElementById("shutterFlash");
-      flash.classList.remove("flash
+      flash.classList.remove("flash"); void flash.offsetWidth; flash.classList.add("flash");
+
+      const photoScore = s3CurrentMeter;
+      const feedback = document.getElementById("s3FeedbackBanner");
+
+      let dataUrl = "";
+      try {
+        renderAuroraScene(ctx3, s3Time, false);
+        const thumb = document.createElement("canvas");
+        thumb.width = 192; thumb.height = 122;
+        thumb.getContext("2d").drawImage(
+          c3,
+          s3Viewfinder.x - s3Viewfinder.w / 2, s3Viewfinder.y - s3Viewfinder.h / 2,
+          s3Viewfinder.w, s3Viewfinder.h, 0, 0, 192, 122
+        );
+        dataUrl = thumb.toDataURL("image/png");
+        renderAuroraScene(ctx3, s3Time, true);
+      } catch (e) {}
+
+      const strip = document.getElementById("photoStrip");
+      if (strip.querySelector("span")) strip.innerHTML = "";
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      const isPerfect = photoScore >= 100;
+      card.innerHTML = `
+        <div class="w-28 h-[72px] rounded overflow-hidden bg-slate-900 flex items-center justify-center">
+          ${dataUrl ? `<img src="${dataUrl}" class="w-full h-full object-cover" alt="極光縮圖" />` : `<span class="text-2xl">🌌</span>`}
+        </div>
+        <div class="text-[11px] font-black mt-1 ${isPerfect ? 'text-teal-700' : 'text-rose-600'}">
+          ${isPerfect ? '100% 滿分！' : `${photoScore}% 未達標`}
+        </div>
+      `;
+      strip.prepend(card);
+
+      if (isPerfect) {
+        s3PerfectPhotos++;
+        s3SessionScore += 240;
+        playTone(660, 0.18, "sine", 0.12, 1046);
+        document.getElementById("s3PerfectCount").textContent = s3PerfectPhotos;
+        feedback.innerHTML = `🎉 太棒了！成功拍下 <strong>100% 滿分極光</strong>（${s3PerfectPhotos} / 3）！`;
+        if (s3PerfectPhotos === 3) {
+          setTimeout(() => { s3Running = false; showStageWin(3, "🌌 光・維克鎮 完成！", s3SessionScore, "📸"); }, 500);
+        } else if (s3PerfectPhotos > 3) {
+          state.scores[2] = Math.max(state.scores[2], s3SessionScore);
+        }
+      } else {
+        playTone(220, 0.15, "sawtooth", 0.08, 160);
+        feedback.innerHTML = `❌ 光源僅 <strong>${photoScore}%</strong>，不足 100% 未達滿分標準，請抓準爆發瞬間！`;
+      }
+    }
+
+    function loopStage3() {
+      if (!s3Running) return;
+      s3Time += 0.02;
+      renderAuroraScene(ctx3, s3Time, true);
+      requestAnimationFrame(loopStage3);
+    }
+
+    /* ==================== 5. 最終點位 4：埃伊爾斯塔濟剪影顯影結算 ==================== */
+    function startCityBuilder() {
+      const cityTotal = state.scores.reduce((a, b) => a + b, 0);
+      let cityUnlocked = 1;
+      if (cityTotal >= 500) cityUnlocked = 2;
+      if (cityTotal >= 1000) cityUnlocked = 3;
+      if (cityTotal >= 1600) cityUnlocked = 4;
+      if (cityTotal >= 2200) cityUnlocked = 5;
+
+      const ranks = [
+        "藍湖溫泉啟蒙",
+        "地熱蒸氣啟用",
+        "極光初現之城",
+        "永續能源繁榮",
+        "100% 滿分神殿之城"
+      ];
+
+      document.getElementById("cityScore1").textContent = state.scores[0];
+      document.getElementById("cityScore2").textContent = state.scores[1];
+      document.getElementById("cityScore3").textContent = state.scores[2];
+      document.getElementById("cityTotalScore").textContent = `${cityTotal} (${cityUnlocked}/5)`;
+      document.getElementById("cityRankTitle").textContent = ranks[cityUnlocked - 1];
+
+      const items = [
+        { need: 0,    label: "♨️ 階段 1：藍湖溫泉啟蒙（≥ 0 分）" },
+        { need: 500,  label: "💨 階段 2：地熱蒸氣啟用（≥ 500 分）" },
+        { need: 1000, label: "🌌 階段 3：極光初現之城（≥ 1000 分）" },
+        { need: 1600, label: "🏙️ 階段 4：永續能源繁榮（≥ 1600 分）" },
+        { need: 2200, label: "👑 階段 5：100% 滿分神殿之城（≥ 2200 分）" }
+      ];
+      document.getElementById("cityUnlockList").innerHTML = items.map(it => {
+        const ok = cityTotal >= it.need;
+        return `<div class="px-3 py-1.5 rounded-lg border ${ok ? 'border-teal-300/50 bg-teal-400/15 text-teal-100' : 'border-white/10 bg-white/5 text-slate-400'}">
+          ${ok ? '✅' : '🔒'} ${it.label}
+        </div>`;
+      }).join("");
+
+      const revealPct = Math.min(100, Math.round((cityTotal / 2200) * 100));
+      const revealLayer = document.getElementById("cityRevealLayer");
+      const scanLine = document.getElementById("cityScanLine");
+      const pctText = document.getElementById("cityRevealPct");
+
+      revealLayer.style.clipPath = "inset(0 100% 0 0)";
+      scanLine.style.left = "0%";
+      pctText.textContent = "0%";
+
+      showScreen("screen-city");
+      setTimeout(() => {
+        revealLayer.style.clipPath = `inset(0 ${100 - revealPct}% 0 0)`;
+        scanLine.style.left = `${revealPct}%`;
+        pctText.textContent = `${revealPct}%`;
+      }, 140);
+    }
+
+    updateMapUI();
+    drawSatelliteMap();
+  </script>
+</body>
+</html>
